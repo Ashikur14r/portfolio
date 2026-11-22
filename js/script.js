@@ -30,6 +30,17 @@ const TRUSTCHAIN_PROJECT = {
     bannerUrl: ""
 };
 
+const LINUX_SYSTEM_MONITORING_PROJECT = {
+    name: "Linux System Monitoring",
+    description:
+        "A hands-on Linux project for monitoring system resources and reviewing system activity.",
+    language: "Shell",
+    technologies: ["Linux", "Bash", "System Monitoring"],
+    repoUrl: "https://github.com/Ashikur14r/linux-system-monitoring",
+    demoUrl: "",
+    bannerUrl: ""
+};
+
 const PROJECT_DESCRIPTION_OVERRIDES = {
     "ashikur14r/portfolio":
         "Personal portfolio website showcasing my DevOps and cloud engineering journey, skills, certifications, and hands-on projects. Built with HTML, CSS, and JavaScript.",
@@ -61,6 +72,7 @@ const GITHUB_API_URL =
 const FALLBACK_PROJECTS = [
     FEATURED_PROJECT,
     TRUSTCHAIN_PROJECT,
+    LINUX_SYSTEM_MONITORING_PROJECT,
     {
         name: "Birthday Surprise",
         description:
