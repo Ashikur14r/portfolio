@@ -27,7 +27,20 @@ const TRUSTCHAIN_PROJECT = {
     technologies: ["Next.js 15", "React 19", "TypeScript", "Prisma", "SQLite", "PostgreSQL", "Tailwind CSS v4", "Docker"],
     repoUrl: "https://github.com/Ashikur14r/trustchain",
     demoUrl: "https://trustchain-rb9n.onrender.com",
-    bannerUrl: ""
+    bannerUrl: "images/trustchain-architecture.svg",
+    full_name: "Ashikur14r/trustchain"
+};
+
+const NIGHT_WATCH_PROJECT = {
+    name: "Night Watch",
+    description:
+        "A real-time banking fraud rule API that compiles plain-English rules deterministically and evaluates events with per-session isolation, idempotency, and out-of-order recovery.",
+    language: "Python",
+    technologies: ["Python", "FastAPI", "Uvicorn", "asyncio", "Render"],
+    context: "RUET CSE Fest 2K27 AI Hackathon · RUET Byte City AI Hackathon",
+    repoUrl: "https://github.com/Ashikur14r/night-watch-api",
+    bannerUrl: "images/night-watch-architecture.svg",
+    full_name: "Ashikur14r/night-watch-api"
 };
 
 const LINUX_SYSTEM_MONITORING_PROJECT = {
@@ -59,7 +72,12 @@ const PROJECT_DESCRIPTION_OVERRIDES = {
 };
 
 const PROJECT_CONTEXT_OVERRIDES = {
-    "ashikur14r/night-watch-api": "RUET Byte City AI Hackathon"
+    "ashikur14r/night-watch-api": "RUET CSE Fest 2K27 AI Hackathon · RUET Byte City AI Hackathon"
+};
+
+const PROJECT_BANNER_OVERRIDES = {
+    "ashikur14r/trustchain": "images/trustchain-architecture.svg",
+    "ashikur14r/night-watch-api": "images/night-watch-architecture.svg"
 };
 
 const PROJECT_NAME_OVERRIDES = {
@@ -89,6 +107,7 @@ const GITHUB_API_URL =
 const FALLBACK_PROJECTS = [
     FEATURED_PROJECT,
     TRUSTCHAIN_PROJECT,
+    NIGHT_WATCH_PROJECT,
     LINUX_SYSTEM_MONITORING_PROJECT,
     {
         name: "Birthday Surprise",
@@ -388,7 +407,9 @@ function createProjectBanner(project) {
     banner.className = "project-banner";
     banner.style.background = getBannerGradient(project.language);
 
-    const bannerUrl = getSafeHttpUrl(project.bannerUrl);
+    const projectKey = project.full_name?.toLowerCase();
+    const bannerUrl = PROJECT_BANNER_OVERRIDES[projectKey]
+        || getSafeHttpUrl(project.bannerUrl);
 
     if (bannerUrl) {
         const image = document.createElement("img");
