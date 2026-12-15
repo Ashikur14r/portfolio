@@ -46,12 +46,25 @@ const PROJECT_DESCRIPTION_OVERRIDES = {
         "Personal portfolio website showcasing my DevOps and cloud engineering journey, skills, certifications, and hands-on projects. Built with HTML, CSS, and JavaScript.",
     "ashikur14r/ashikur14r":
         "GitHub profile README introducing my DevOps and cloud engineering journey, technical skills, certifications, learning progress, and career goals.",
+    "ashikur14r/night-watch-api":
+        "Real-time banking fraud rule API that compiles plain-English rules deterministically and evaluates events with per-session isolation, idempotency, and out-of-order recovery.",
+    "ashikur14r/discreate-math-final-preparation":
+        "A CSE 2117 study app with topic notes, practice drills, a question bank, previous-paper solutions, quizzes, and diagrams.",
     "ashikur14r/dld-midterm-preparation-":
         "Interactive Digital Logic Design midterm study guide covering number systems, complements, logic gates, Boolean algebra, SOP/POS, K-maps, and adders, with worked examples, exam questions, and interactive calculators and simulations.",
     "ashikur14r/strict-sample-landing-page":
         "Responsive landing-page recreation built with HTML and CSS, featuring a clean hero, feature highlights, image gallery, contact form, and footer.",
     "ashikur14r/guess-the-number-c":
         "Console number-guessing game written in C with random number generation, unlimited guesses, hints, and an attempt counter."
+};
+
+const PROJECT_NAME_OVERRIDES = {
+    "ashikur14r/discreate-math-final-preparation": "Discrete Math Final Preparation"
+};
+
+const PROJECT_TECHNOLOGY_OVERRIDES = {
+    "ashikur14r/night-watch-api": ["Python", "FastAPI", "Uvicorn", "asyncio", "Render"],
+    "ashikur14r/discreate-math-final-preparation": ["TypeScript", "React 19", "Vite", "Tailwind CSS v4"]
 };
 
 const PROJECT_DEMO_OVERRIDES = {
@@ -307,7 +320,10 @@ function createProjectCard(project) {
 
     const title = document.createElement("h3");
     title.className = "project-title";
-    title.textContent = project.name || "Untitled project";
+    const projectKey = project.full_name?.toLowerCase();
+    title.textContent = PROJECT_NAME_OVERRIDES[projectKey]
+        || project.name
+        || "Untitled project";
 
     if (project.context) {
         const context = document.createElement("div");
@@ -394,6 +410,11 @@ function addBannerIcon(banner) {
 }
 
 function getProjectTechnologies(project) {
+    const projectKey = project.full_name?.toLowerCase();
+    if (PROJECT_TECHNOLOGY_OVERRIDES[projectKey]) {
+        return PROJECT_TECHNOLOGY_OVERRIDES[projectKey];
+    }
+
     if (Array.isArray(project.technologies) && project.technologies.length > 0) {
         return project.technologies;
     }
