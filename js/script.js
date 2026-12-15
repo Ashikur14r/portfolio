@@ -58,6 +58,10 @@ const PROJECT_DESCRIPTION_OVERRIDES = {
         "Console number-guessing game written in C with random number generation, unlimited guesses, hints, and an attempt counter."
 };
 
+const PROJECT_CONTEXT_OVERRIDES = {
+    "ashikur14r/night-watch-api": "RUET Byte City AI Hackathon"
+};
+
 const PROJECT_NAME_OVERRIDES = {
     "ashikur14r/discreate-math-final-preparation": "Discrete Math Final Preparation"
 };
@@ -325,7 +329,10 @@ function createProjectCard(project) {
         || project.name
         || "Untitled project";
 
-    if (project.context) {
+    const projectContext = PROJECT_CONTEXT_OVERRIDES[projectKey]
+        || project.context;
+
+    if (projectContext) {
         const context = document.createElement("div");
         context.className = "project-context";
 
@@ -335,7 +342,7 @@ function createProjectCard(project) {
 
         const event = document.createElement("span");
         event.className = "project-context-event";
-        event.textContent = project.context;
+        event.textContent = projectContext;
 
         context.append(badge, event);
         content.appendChild(context);
