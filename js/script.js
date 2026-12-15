@@ -22,9 +22,9 @@ const FEATURED_PROJECT = {
 const TRUSTCHAIN_PROJECT = {
     name: "TrustChain",
     description:
-        "A Laravel app for documenting second-hand device sales, preserving SHA-256 evidence hashes, and issuing verifiable certificates after buyer confirmation.",
-    language: "PHP",
-    technologies: ["Laravel", "PHP", "PostgreSQL", "Supabase", "Docker"],
+        "A full-stack device provenance and chain-of-custody platform for second-hand hardware. It links ownership transfers with tamper-evident SHA-256 hashes, supports stolen-device reports and disputes, and issues verifiable certificates with QR codes.",
+    language: "TypeScript",
+    technologies: ["Next.js 15", "React 19", "TypeScript", "Prisma", "SQLite", "PostgreSQL", "Tailwind CSS v4", "Docker"],
     repoUrl: "https://github.com/Ashikur14r/trustchain",
     demoUrl: "https://trustchain-rb9n.onrender.com",
     bannerUrl: ""
