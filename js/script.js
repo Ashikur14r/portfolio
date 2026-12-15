@@ -456,16 +456,28 @@ function createProjectFooter(project) {
 
     const repositoryUrl = getSafeHttpUrl(project.html_url || project.repoUrl);
     const projectKey = project.full_name?.toLowerCase();
+    const projectDisplayName = PROJECT_NAME_OVERRIDES[projectKey] || project.name || "project";
     const demoUrl = getSafeHttpUrl(
         PROJECT_DEMO_OVERRIDES[projectKey] || project.homepage || project.demoUrl
     );
+    const architectureUrl = PROJECT_BANNER_OVERRIDES[projectKey];
+
+    if (architectureUrl) {
+        links.appendChild(
+            createProjectLink(
+                architectureUrl,
+                "fas fa-diagram-project",
+                "View " + projectDisplayName + " architecture diagram"
+            )
+        );
+    }
 
     if (repositoryUrl) {
         links.appendChild(
             createProjectLink(
                 repositoryUrl,
                 "fab fa-github",
-                "View " + (project.name || "project") + " on GitHub"
+                "View " + projectDisplayName + " on GitHub"
             )
         );
     }
@@ -475,7 +487,7 @@ function createProjectFooter(project) {
             createProjectLink(
                 demoUrl,
                 "fas fa-external-link-alt",
-                "Open " + (project.name || "project") + " demo"
+                "Open " + projectDisplayName + " demo"
             )
         );
     }
