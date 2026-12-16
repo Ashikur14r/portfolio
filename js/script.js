@@ -16,7 +16,7 @@ const FEATURED_PROJECT = {
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase"],
     repoUrl: "https://github.com/cpccu/Intellix",
     demoUrl: "https://intellix-psi.vercel.app",
-    bannerUrl: "images/campusos-preview.svg"
+    bannerUrl: "https://ashikur14r.github.io/portfolio/images/campusos-preview.svg"
 };
 
 const DISCRETE_MATH_PROJECT = {
@@ -93,6 +93,8 @@ const PROJECT_BANNER_OVERRIDES = {
 };
 
 const PROJECT_NAME_OVERRIDES = {
+    "ashikur14r/night-watch-api": "Night Watch",
+    "ashikur14r/linux-system-monitor": "Linux System Monitor",
     "ashikur14r/discreate-math-final-preparation": "Discrete Math Final Preparation"
 };
 
