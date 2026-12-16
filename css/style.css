@@ -577,6 +577,13 @@ img {
     flex-wrap: wrap;
     gap: 10px;
 }
+
+.skills-secondary {
+    flex-basis: 100%;
+    margin: 2px 0 0;
+    color: var(--text-light);
+    font-size: 13px;
+}
 .tag {
     padding: 8px 16px;
     border-radius: 20px;
