@@ -16,7 +16,19 @@ const FEATURED_PROJECT = {
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase"],
     repoUrl: "https://github.com/cpccu/Intellix",
     demoUrl: "https://intellix-psi.vercel.app",
-    bannerUrl: ""
+    bannerUrl: "images/campusos-preview.svg"
+};
+
+const DISCRETE_MATH_PROJECT = {
+    name: "Discrete Math Final Preparation",
+    description:
+        "A CSE 2117 study app with topic notes, practice drills, a question bank, previous-paper solutions, quizzes, and diagrams.",
+    language: "TypeScript",
+    technologies: ["React", "TypeScript", "Vite", "Tailwind CSS"],
+    repoUrl: "https://github.com/Ashikur14r/Discreate-Math-Final-Preparation",
+    demoUrl: "https://discreate-math-final-preparation.vercel.app",
+    bannerUrl: "",
+    full_name: "Ashikur14r/Discreate-Math-Final-Preparation"
 };
 
 const TRUSTCHAIN_PROJECT = {
@@ -37,7 +49,7 @@ const NIGHT_WATCH_PROJECT = {
         "A real-time banking fraud rule API that compiles plain-English rules deterministically and evaluates events with per-session isolation, idempotency, and out-of-order recovery.",
     language: "Python",
     technologies: ["Python", "FastAPI", "Uvicorn", "asyncio", "Render"],
-    context: "RUET CSE Fest 2K27 AI Hackathon · RUET Byte City AI Hackathon",
+    context: "RUET CSE Fest 2K27 AI Hackathon",
     repoUrl: "https://github.com/Ashikur14r/night-watch-api",
     bannerUrl: "images/night-watch-architecture.svg",
     full_name: "Ashikur14r/night-watch-api"
@@ -72,7 +84,7 @@ const PROJECT_DESCRIPTION_OVERRIDES = {
 };
 
 const PROJECT_CONTEXT_OVERRIDES = {
-    "ashikur14r/night-watch-api": "RUET CSE Fest 2K27 AI Hackathon · RUET Byte City AI Hackathon"
+    "ashikur14r/night-watch-api": "RUET CSE Fest 2K27 AI Hackathon"
 };
 
 const PROJECT_BANNER_OVERRIDES = {
@@ -108,6 +120,7 @@ const FALLBACK_PROJECTS = [
     FEATURED_PROJECT,
     TRUSTCHAIN_PROJECT,
     NIGHT_WATCH_PROJECT,
+    DISCRETE_MATH_PROJECT,
     LINUX_SYSTEM_MONITORING_PROJECT,
     {
         name: "Birthday Surprise",
@@ -248,14 +261,16 @@ async function fetchGitHubProjects() {
                 project => {
                     const repositoryName = project.full_name?.toLowerCase();
                     return repositoryName !== "cpccu/intellix"
-                        && repositoryName !== "ashikur14r/trustchain";
+                        && repositoryName !== "ashikur14r/trustchain"
+                        && repositoryName !== "ashikur14r/discreate-math-final-preparation";
                 }
             );
 
             renderProjects(container, [
                 FEATURED_PROJECT,
                 TRUSTCHAIN_PROJECT,
-                ...otherProjects.slice(0, PROJECT_LIMIT - 2)
+                DISCRETE_MATH_PROJECT,
+                ...otherProjects.slice(0, PROJECT_LIMIT - 3)
             ]);
             return;
 
