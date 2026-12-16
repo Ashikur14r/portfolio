@@ -92,6 +92,7 @@ const PROJECT_BANNER_OVERRIDES = {
     "ashikur14r/trustchain": "images/trustchain-architecture.svg",
     "ashikur14r/night-watch-api": "images/night-watch-architecture.svg",
     "ashikur14r/discreate-math-final-preparation": "images/discrete-math-preview.jpg",
+    "ashikur14r/linux-system-monitor": "images/linux-system-monitor-preview.svg",
     "ashikur14r/portfolio": "images/portfolio-preview.jpg"
 };
 
