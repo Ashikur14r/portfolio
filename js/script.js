@@ -470,7 +470,9 @@ function createProjectFooter(project) {
     const demoUrl = getSafeHttpUrl(
         PROJECT_DEMO_OVERRIDES[projectKey] || project.homepage || project.demoUrl
     );
-    const architectureUrl = PROJECT_BANNER_OVERRIDES[projectKey];
+    const architectureUrl = ["ashikur14r/trustchain", "ashikur14r/night-watch-api"].includes(projectKey)
+        ? PROJECT_BANNER_OVERRIDES[projectKey]
+        : "";
 
     if (architectureUrl) {
         links.appendChild(
