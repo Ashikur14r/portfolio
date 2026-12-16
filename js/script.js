@@ -56,14 +56,15 @@ const NIGHT_WATCH_PROJECT = {
 };
 
 const LINUX_SYSTEM_MONITORING_PROJECT = {
-    name: "Linux System Monitoring",
+    name: "Linux System Monitor",
     description:
-        "A hands-on Linux project for monitoring system resources and reviewing system activity.",
+        "A lightweight Bash tool that reports Linux host details, CPU cores, load average, RAM, swap, disk usage, and uptime.",
     language: "Shell",
     technologies: ["Linux", "Bash", "System Monitoring"],
-    repoUrl: "https://github.com/Ashikur14r/linux-system-monitoring",
+    repoUrl: "https://github.com/Ashikur14r/linux-system-monitor",
     demoUrl: "",
-    bannerUrl: ""
+    bannerUrl: "",
+    full_name: "Ashikur14r/linux-system-monitor"
 };
 
 const PROJECT_DESCRIPTION_OVERRIDES = {
@@ -123,17 +124,7 @@ const FALLBACK_PROJECTS = [
     TRUSTCHAIN_PROJECT,
     NIGHT_WATCH_PROJECT,
     DISCRETE_MATH_PROJECT,
-    LINUX_SYSTEM_MONITORING_PROJECT,
-    {
-        name: "Birthday Surprise",
-        description:
-            "A small interactive website created as a personal birthday surprise project.",
-        language: "JavaScript",
-        technologies: ["HTML", "CSS", "JavaScript"],
-        repoUrl: "",
-        demoUrl: "",
-        bannerUrl: ""
-    }
+    LINUX_SYSTEM_MONITORING_PROJECT
 ];
 
 
