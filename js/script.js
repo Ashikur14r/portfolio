@@ -3,12 +3,12 @@
 ========================================================= */
 
 const GITHUB_USERNAME = "Ashikur14r";
-const PROJECT_LIMIT = 6;
 const MAX_ATTEMPTS = 3;
 const RETRY_DELAY_MS = 1500;
 
 const FEATURED_PROJECT = {
     name: "CampusOS",
+    full_name: "cpccu/Intellix",
     context: "CPCCU AI Web App Hackathon",
     description:
         "A responsive student portal that brings campus clubs and events, academic resources, helpdesk support, and lost-and-found reports into one place. Students can search and filter content, explore campus listings, and try demo workflows in Guest Mode.",
@@ -67,6 +67,27 @@ const LINUX_SYSTEM_MONITORING_PROJECT = {
     full_name: "Ashikur14r/linux-system-monitor"
 };
 
+const COACHING_OS_PROJECT = {
+    name: "Coaching OS",
+    description:
+        "A Bangla-first management app for small coaching centers in Bangladesh. It helps staff record batch attendance, exam results and monthly fees, and keeps parents informed about student progress.",
+    language: "TypeScript",
+    technologies: ["Next.js 15", "React 19", "TypeScript", "Drizzle ORM", "PostgreSQL", "Tailwind CSS v4"],
+    repoUrl: "https://github.com/Ashikur14r/Coaching-OS",
+    full_name: "Ashikur14r/Coaching-OS"
+};
+
+const PORTFOLIO_PROJECT = {
+    name: "Portfolio",
+    description:
+        "My personal portfolio for DevOps and cloud engineering, built with HTML, CSS and JavaScript. It brings together my projects, skills and training.",
+    language: "JavaScript",
+    technologies: ["HTML", "CSS", "JavaScript"],
+    repoUrl: "https://github.com/Ashikur14r/portfolio",
+    demoUrl: "https://ashikur14r.github.io/portfolio/",
+    full_name: "Ashikur14r/portfolio"
+};
+
 const PROJECT_DESCRIPTION_OVERRIDES = {
     "ashikur14r/portfolio":
         "Personal portfolio website showcasing my DevOps and cloud engineering journey, skills, certifications, and hands-on projects. Built with HTML, CSS, and JavaScript.",
@@ -89,6 +110,8 @@ const PROJECT_CONTEXT_OVERRIDES = {
 };
 
 const PROJECT_BANNER_OVERRIDES = {
+    "cpccu/intellix": "images/campusos-preview.svg",
+    "ashikur14r/coaching-os": "images/coaching-os-preview.svg",
     "ashikur14r/trustchain": "images/trustchain-architecture.svg",
     "ashikur14r/night-watch-api": "images/night-watch-architecture.svg",
     "ashikur14r/discreate-math-final-preparation": "images/discrete-math-preview.jpg",
@@ -126,8 +149,10 @@ const FALLBACK_PROJECTS = [
     FEATURED_PROJECT,
     TRUSTCHAIN_PROJECT,
     NIGHT_WATCH_PROJECT,
-    DISCRETE_MATH_PROJECT,
-    LINUX_SYSTEM_MONITORING_PROJECT
+    LINUX_SYSTEM_MONITORING_PROJECT,
+    COACHING_OS_PROJECT,
+    PORTFOLIO_PROJECT,
+    DISCRETE_MATH_PROJECT
 ];
 
 
@@ -239,35 +264,18 @@ async function fetchGitHubProjects() {
                 throw new Error("GitHub returned an unexpected response.");
             }
 
-            // Keep CampusOS visible even though its repository belongs to
-            // the CPCCU organization rather than this portfolio's owner.
-            const projects = repositories
-                .filter(repository => repository && !repository.fork)
-                .slice(0, PROJECT_LIMIT);
-
-            if (projects.length === 0) {
-                showFallbackProjects(
-                    container,
-                    "No public repositories were returned. Showing the projects configured on this page."
-                );
-                return;
-            }
-
-            const otherProjects = projects.filter(
-                project => {
-                    const repositoryName = project.full_name?.toLowerCase();
-                    return repositoryName !== "cpccu/intellix"
-                        && repositoryName !== "ashikur14r/trustchain"
-                        && repositoryName !== "ashikur14r/discreate-math-final-preparation";
-                }
+            // Keep the curated order and descriptions even if GitHub changes
+            // repository activity or returns an empty description.
+            const repositoriesByName = new Map(
+                repositories
+                    .filter(repository => repository?.full_name && !repository.fork)
+                    .map(repository => [repository.full_name.toLowerCase(), repository])
             );
 
-            renderProjects(container, [
-                FEATURED_PROJECT,
-                TRUSTCHAIN_PROJECT,
-                DISCRETE_MATH_PROJECT,
-                ...otherProjects.slice(0, PROJECT_LIMIT - 3)
-            ]);
+            renderProjects(container, FALLBACK_PROJECTS.map(project => ({
+                ...repositoriesByName.get(project.full_name.toLowerCase()),
+                ...project
+            })));
             return;
 
         } catch (error) {
