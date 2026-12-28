@@ -88,6 +88,16 @@ const PORTFOLIO_PROJECT = {
     full_name: "Ashikur14r/portfolio"
 };
 
+const HEART_PROJECT = {
+    name: "Heart",
+    description:
+        "A Python desktop animation that draws glowing heart artwork in three scenes, including a neon rose, parametric string art and a starlight silhouette. It can export PNG snapshots and animated GIFs.",
+    language: "Python",
+    technologies: ["Python", "Tkinter", "NumPy", "Pillow"],
+    repoUrl: "https://github.com/Ashikur14r/Heart",
+    full_name: "Ashikur14r/Heart"
+};
+
 const PROJECT_DESCRIPTION_OVERRIDES = {
     "ashikur14r/portfolio":
         "Personal portfolio website showcasing my DevOps and cloud engineering journey, skills, certifications, and hands-on projects. Built with HTML, CSS, and JavaScript.",
@@ -111,6 +121,7 @@ const PROJECT_CONTEXT_OVERRIDES = {
 
 const PROJECT_BANNER_OVERRIDES = {
     "cpccu/intellix": "images/campusos-preview.svg",
+    "ashikur14r/heart": "images/heart-preview.svg",
     "ashikur14r/coaching-os": "images/coaching-os-preview.svg",
     "ashikur14r/trustchain": "images/trustchain-architecture.svg",
     "ashikur14r/night-watch-api": "images/night-watch-architecture.svg",
@@ -152,7 +163,8 @@ const FALLBACK_PROJECTS = [
     LINUX_SYSTEM_MONITORING_PROJECT,
     COACHING_OS_PROJECT,
     PORTFOLIO_PROJECT,
-    DISCRETE_MATH_PROJECT
+    DISCRETE_MATH_PROJECT,
+    HEART_PROJECT
 ];
 
 
