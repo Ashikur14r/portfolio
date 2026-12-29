@@ -91,9 +91,9 @@ const PORTFOLIO_PROJECT = {
 const HEART_PROJECT = {
     name: "Heart",
     description:
-        "A Python desktop animation that draws glowing heart artwork in three scenes, including a neon rose, parametric string art and a starlight silhouette. It can export PNG snapshots and animated GIFs.",
+        "An interactive heart artwork experience with glowing scenes and animated strokes. The project also includes a Python desktop animation that exports PNG snapshots and GIFs.",
     language: "Python",
-    technologies: ["Python", "Tkinter", "NumPy", "Pillow"],
+    technologies: ["JavaScript", "HTML", "CSS", "Python", "Tkinter"],
     repoUrl: "https://github.com/Ashikur14r/Heart",
     full_name: "Ashikur14r/Heart"
 };
@@ -144,7 +144,9 @@ const PROJECT_TECHNOLOGY_OVERRIDES = {
 const PROJECT_DEMO_OVERRIDES = {
     // Use the public GitHub Pages deployment because the Vercel deployment
     // currently requires Vercel authentication for visitors.
-    "ashikur14r/portfolio": "https://ashikur14r.github.io/portfolio/"
+    "ashikur14r/portfolio": "https://ashikur14r.github.io/portfolio/",
+    "ashikur14r/coaching-os": "https://coaching-os-pi.vercel.app/",
+    "ashikur14r/heart": "https://heart-amber-gamma.vercel.app/"
 };
 
 const GITHUB_API_URL =
@@ -163,7 +165,6 @@ const FALLBACK_PROJECTS = [
     LINUX_SYSTEM_MONITORING_PROJECT,
     COACHING_OS_PROJECT,
     PORTFOLIO_PROJECT,
-    DISCRETE_MATH_PROJECT,
     HEART_PROJECT
 ];
 
