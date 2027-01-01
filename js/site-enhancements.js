@@ -13,6 +13,7 @@
         root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
         try { localStorage.setItem("portfolio-theme", root.dataset.theme); } catch (_) {}
         syncTheme();
+        window.dispatchEvent(new CustomEvent("theme:changed", { detail: { theme: root.dataset.theme } }));
     });
     syncTheme();
 
@@ -52,22 +53,10 @@
     }
     projects.addEventListener("projects:rendered", updateCounts);
     document.addEventListener("DOMContentLoaded", updateCounts);
+    updateCounts();
     document.querySelectorAll("[data-project-filter]").forEach(button => {
         button.addEventListener("click", () => {
             document.querySelectorAll("[data-project-filter]").forEach(item => {
-                item.setAttribute("aria-pressed", String(item === button));
-            });
-        });
-    });
-
-    const monitorViews = {
-        cpu: "SYSTEM SNAPSHOT\nCPU cores     4\nLoad average  0.42, 0.38, 0.31\nMemory        3.1 GiB / 7.6 GiB",
-        disk: "STORAGE & UPTIME\nRoot disk     42% used\nSwap          0.0 GiB / 2.0 GiB\nUptime        2 days, 4 hours"
-    };
-    document.querySelectorAll("[data-monitor-view]").forEach(button => {
-        button.addEventListener("click", () => {
-            document.getElementById("monitor-output").textContent = monitorViews[button.dataset.monitorView];
-            document.querySelectorAll("[data-monitor-view]").forEach(item => {
                 item.setAttribute("aria-pressed", String(item === button));
             });
         });

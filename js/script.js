@@ -2,9 +2,18 @@
    SETTINGS
 ========================================================= */
 
-const GITHUB_USERNAME = "Ashikur14r";
-const MAX_ATTEMPTS = 3;
-const RETRY_DELAY_MS = 1500;
+const GRIDFORGE_PROJECT = {
+    name: "GridForge",
+    full_name: "Ashikur14r/GridForge",
+    description:
+        "Open-source Python simulator & dashboard for backup-power scheduling in Bangladeshi small businesses. Benchmarks fixed-threshold, forecast-based, and stochastic MPC policies (diesel vs. battery) on PGCB/BPDB-informed load-shedding scenarios across cost, reliability, fuel, and battery wear.",
+    language: "Python",
+    categories: ["systems"],
+    technologies: ["Python", "Stochastic MPC", "Simulation", "CI/CD", "Vercel"],
+    repoUrl: "https://github.com/Ashikur14r/GridForge",
+    demoUrl: "https://gridforge-flax.vercel.app",
+    bannerUrl: "images/gridforge-preview.png"
+};
 
 const FEATURED_PROJECT = {
     name: "CampusOS",
@@ -13,10 +22,11 @@ const FEATURED_PROJECT = {
     description:
         "A responsive student portal that brings campus clubs and events, academic resources, helpdesk support, and lost-and-found reports into one place. Students can search and filter content, explore campus listings, and try demo workflows in Guest Mode.",
     language: "TypeScript",
+    categories: ["web"],
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase"],
     repoUrl: "https://github.com/cpccu/Intellix",
     demoUrl: "https://intellix-psi.vercel.app",
-    bannerUrl: "https://ashikur14r.github.io/portfolio/images/campusos-preview.svg"
+    bannerUrl: "images/campusos-cover.jpg"
 };
 
 const DISCRETE_MATH_PROJECT = {
@@ -36,6 +46,7 @@ const TRUSTCHAIN_PROJECT = {
     description:
         "A full-stack device provenance and chain-of-custody platform for second-hand hardware. It links ownership transfers with tamper-evident SHA-256 hashes, supports stolen-device reports and disputes, and issues verifiable certificates with QR codes.",
     language: "TypeScript",
+    categories: ["web", "systems"],
     technologies: ["Next.js 15", "React 19", "TypeScript", "Prisma", "SQLite", "PostgreSQL", "Tailwind CSS v4", "Docker"],
     repoUrl: "https://github.com/Ashikur14r/trustchain",
     demoUrl: "https://trustchain-rb9n.onrender.com",
@@ -48,6 +59,7 @@ const NIGHT_WATCH_PROJECT = {
     description:
         "A real-time banking fraud rule API that compiles plain-English rules deterministically and evaluates events with per-session isolation, idempotency, and out-of-order recovery.",
     language: "Python",
+    categories: ["systems"],
     technologies: ["Python", "FastAPI", "Uvicorn", "asyncio", "Render"],
     context: "RUET CSE Fest 2K27 AI Hackathon",
     repoUrl: "https://github.com/Ashikur14r/night-watch-api",
@@ -60,6 +72,7 @@ const LINUX_SYSTEM_MONITORING_PROJECT = {
     description:
         "A lightweight Bash tool that reports Linux host details, CPU cores, load average, RAM, swap, disk usage, and uptime.",
     language: "Shell",
+    categories: ["systems"],
     technologies: ["Linux", "Bash", "System Monitoring"],
     repoUrl: "https://github.com/Ashikur14r/linux-system-monitor",
     demoUrl: "",
@@ -72,6 +85,7 @@ const COACHING_OS_PROJECT = {
     description:
         "A Bangla-first management app for small coaching centers in Bangladesh. It helps staff record batch attendance, exam results and monthly fees, and keeps parents informed about student progress.",
     language: "TypeScript",
+    categories: ["web"],
     technologies: ["Next.js 15", "React 19", "TypeScript", "Drizzle ORM", "PostgreSQL", "Tailwind CSS v4"],
     repoUrl: "https://github.com/Ashikur14r/Coaching-OS",
     full_name: "Ashikur14r/Coaching-OS"
@@ -82,6 +96,7 @@ const PORTFOLIO_PROJECT = {
     description:
         "My personal portfolio for DevOps and cloud engineering, built with HTML, CSS and JavaScript. It brings together my projects, skills and training.",
     language: "JavaScript",
+    categories: ["web"],
     technologies: ["HTML", "CSS", "JavaScript"],
     repoUrl: "https://github.com/Ashikur14r/portfolio",
     demoUrl: "https://ashikur14r.github.io/portfolio/",
@@ -93,6 +108,7 @@ const HEART_PROJECT = {
     description:
         "An interactive heart artwork experience with glowing scenes and animated strokes. The project also includes a Python desktop animation that exports PNG snapshots and GIFs.",
     language: "Python",
+    categories: ["web"],
     technologies: ["JavaScript", "HTML", "CSS", "Python", "Tkinter"],
     repoUrl: "https://github.com/Ashikur14r/Heart",
     full_name: "Ashikur14r/Heart"
@@ -120,6 +136,7 @@ const PROJECT_CONTEXT_OVERRIDES = {
 };
 
 const PROJECT_TYPES = {
+    "ashikur14r/gridforge": "Simulation & Dashboard",
     "cpccu/intellix": "Full-stack web app",
     "ashikur14r/trustchain": "Full-stack web app",
     "ashikur14r/night-watch-api": "API",
@@ -130,6 +147,7 @@ const PROJECT_TYPES = {
 };
 
 const PROJECT_BANNER_OVERRIDES = {
+    "ashikur14r/gridforge": "images/gridforge-preview.png",
     "cpccu/intellix": "images/campusos-cover.jpg",
     "ashikur14r/heart": "images/heart-live.png",
     "ashikur14r/coaching-os": "images/coaching-cover.jpg",
@@ -159,16 +177,8 @@ const PROJECT_DEMO_OVERRIDES = {
     "ashikur14r/heart": "https://heart-amber-gamma.vercel.app/"
 };
 
-const GITHUB_API_URL =
-    `https://api.github.com/users/${encodeURIComponent(GITHUB_USERNAME)}/repos` +
-    `?type=owner&sort=updated&direction=desc&per_page=100`;
-
-/*
- * Local fallback projects from your original portfolio.
- * Add each project's real URLs below when you have them.
- * Leave a URL blank to hide that link.
- */
 const FALLBACK_PROJECTS = [
+    GRIDFORGE_PROJECT,
     FEATURED_PROJECT,
     TRUSTCHAIN_PROJECT,
     NIGHT_WATCH_PROJECT,
@@ -191,13 +201,14 @@ function startTypingAnimation() {
     const roles = [
         "Aspiring DevOps Engineer",
         "Cloud Engineering Learner",
+        "Python & Systems Builder",
         "SRE Learner",
         "Automation Enthusiast"
     ];
 
     let roleIndex = 0;
-    let characterIndex = 0;
-    let isDeleting = false;
+    let characterIndex = roles[0].length;
+    let isDeleting = true;
 
     function typeNextCharacter() {
         const currentRole = roles[roleIndex];
@@ -210,123 +221,21 @@ function startTypingAnimation() {
 
         typingElement.textContent = currentRole.slice(0, characterIndex);
 
-        let delay = isDeleting ? 55 : 72;
+        let delay = isDeleting ? 48 : 68;
 
         if (!isDeleting && characterIndex === currentRole.length) {
             isDeleting = true;
-            delay = 1400;
+            delay = 1500;
         } else if (isDeleting && characterIndex === 0) {
             isDeleting = false;
             roleIndex = (roleIndex + 1) % roles.length;
-            delay = 350;
+            delay = 320;
         }
 
         window.setTimeout(typeNextCharacter, delay);
     }
 
-    typeNextCharacter();
-}
-
-
-/* =========================================================
-   GITHUB PROJECTS: FETCH, RETRY, AND FALLBACK
-========================================================= */
-
-function wait(milliseconds) {
-    return new Promise(resolve => window.setTimeout(resolve, milliseconds));
-}
-
-async function fetchWithTimeout(url, options = {}, timeoutMs = 10000) {
-    const controller = new AbortController();
-    const timeoutId = window.setTimeout(() => controller.abort(), timeoutMs);
-
-    try {
-        return await fetch(url, {
-            ...options,
-            signal: controller.signal
-        });
-    } finally {
-        window.clearTimeout(timeoutId);
-    }
-}
-
-async function fetchGitHubProjects() {
-    const container = document.getElementById("projects-container");
-
-    if (!container) {
-        console.warn('Could not find the element with id="projects-container".');
-        return;
-    }
-
-    container.setAttribute("aria-live", "polite");
-
-    for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
-        try {
-            const response = await fetchWithTimeout(GITHUB_API_URL, {
-                headers: {
-                    Accept: "application/vnd.github+json"
-                }
-            });
-
-            if (!response.ok) {
-                const error = new Error(
-                    `GitHub API returned status ${response.status}.`
-                );
-
-                // Retry rate limits and server errors. Other HTTP errors
-                // are unlikely to be fixed by another immediate request.
-                error.retryable =
-                    response.status === 429 || response.status >= 500;
-
-                throw error;
-            }
-
-            const repositories = await response.json();
-
-            if (!Array.isArray(repositories)) {
-                throw new Error("GitHub returned an unexpected response.");
-            }
-
-            // Keep the curated order and descriptions even if GitHub changes
-            // repository activity or returns an empty description.
-            const repositoriesByName = new Map(
-                repositories
-                    .filter(repository => repository?.full_name && !repository.fork)
-                    .map(repository => [repository.full_name.toLowerCase(), repository])
-            );
-
-            renderProjects(container, FALLBACK_PROJECTS.map(project => ({
-                ...repositoriesByName.get(project.full_name.toLowerCase()),
-                ...project
-            })));
-            return;
-
-        } catch (error) {
-            console.warn(`GitHub project request ${attempt} failed:`, error);
-
-            const shouldRetry =
-                error.retryable !== false && attempt < MAX_ATTEMPTS;
-
-            if (!shouldRetry) {
-                break;
-            }
-
-            const nextAttempt = attempt + 1;
-
-            showLoadingMessage(
-                container,
-                `Couldn't load GitHub projects. Retrying (${nextAttempt} of ${MAX_ATTEMPTS})…`
-            );
-
-            // Wait 1.5 seconds after the first failure, then 3 seconds.
-            await wait(RETRY_DELAY_MS * attempt);
-        }
-    }
-
-    showFallbackProjects(
-        container,
-        "GitHub projects couldn't be loaded right now. Showing the projects configured on this page instead."
-    );
+    window.setTimeout(typeNextCharacter, 800);
 }
 
 
@@ -343,42 +252,6 @@ function renderProjects(container, projects) {
     });
     container.replaceChildren(...cards);
     container.dispatchEvent(new CustomEvent("projects:rendered"));
-}
-
-function showFallbackProjects(container, message) {
-    if (!FALLBACK_PROJECTS.length) {
-        showLoadingMessage(container, message);
-        return;
-    }
-
-    renderProjects(container, FALLBACK_PROJECTS);
-
-    const notice = document.createElement("p");
-    notice.className = "project-fallback-notice";
-    notice.textContent = message;
-    notice.style.gridColumn = "1 / -1";
-    notice.style.textAlign = "center";
-    notice.style.color = "var(--text-light)";
-    notice.style.fontSize = "0.9rem";
-
-    container.appendChild(notice);
-}
-
-function showLoadingMessage(container, message) {
-    const wrapper = document.createElement("div");
-    wrapper.className = "loading-message";
-    wrapper.style.gridColumn = "1 / -1";
-    wrapper.setAttribute("role", "status");
-
-    const icon = document.createElement("i");
-    icon.className = "fas fa-spinner fa-spin";
-    icon.setAttribute("aria-hidden", "true");
-
-    const text = document.createElement("p");
-    text.textContent = message;
-
-    wrapper.append(icon, text);
-    container.replaceChildren(wrapper);
 }
 
 function createProjectCard(project) {
@@ -436,12 +309,21 @@ function createProjectCard(project) {
         const technologyList = document.createElement("div");
         technologyList.className = "project-languages";
 
-        technologies.forEach(technology => {
+        const maxVisible = 4;
+        technologies.slice(0, maxVisible).forEach(technology => {
             const tag = document.createElement("span");
             tag.className = "language-tag";
             tag.textContent = technology;
             technologyList.appendChild(tag);
         });
+
+        if (technologies.length > maxVisible) {
+            const moreTag = document.createElement("span");
+            moreTag.className = "language-tag more-tag";
+            moreTag.textContent = `+${technologies.length - maxVisible}`;
+            moreTag.title = technologies.slice(maxVisible).join(", ");
+            technologyList.appendChild(moreTag);
+        }
 
         content.appendChild(technologyList);
     }

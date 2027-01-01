@@ -47,6 +47,10 @@
 
         function draw(staticOnly) {
             ctx.clearRect(0, 0, width, height);
+            const dark = document.documentElement.dataset.theme === "dark";
+            const lineRgb = dark ? "91, 197, 255" : "0, 102, 204";
+            const accentRgb = dark ? "88, 212, 213" : "5, 139, 159";
+            const lineAlpha = dark ? 0.2 : 0.14;
 
             for (let i = 0; i < nodes.length; i++) {
                 const a = nodes[i];
@@ -65,7 +69,7 @@
                     const dy = a.y - b.y;
                     const dist = Math.hypot(dx, dy);
                     if (dist < 135) {
-                        ctx.strokeStyle = `rgba(0, 102, 204, ${(1 - dist / 135) * 0.14})`;
+                        ctx.strokeStyle = `rgba(${lineRgb}, ${(1 - dist / 135) * lineAlpha})`;
                         ctx.lineWidth = 1;
                         ctx.beginPath();
                         ctx.moveTo(a.x, a.y);
@@ -77,7 +81,7 @@
                 if (pointer) {
                     const pd = Math.hypot(a.x - pointer.x, a.y - pointer.y);
                     if (pd < 150) {
-                        ctx.strokeStyle = `rgba(5, 139, 159, ${(1 - pd / 150) * 0.34})`;
+                        ctx.strokeStyle = `rgba(${accentRgb}, ${(1 - pd / 150) * 0.36})`;
                         ctx.lineWidth = 1;
                         ctx.beginPath();
                         ctx.moveTo(a.x, a.y);
@@ -87,8 +91,8 @@
                 }
 
                 ctx.fillStyle = pointer && Math.hypot(a.x - pointer.x, a.y - pointer.y) < 150
-                    ? "rgba(0, 102, 204, 0.65)"
-                    : "rgba(5, 139, 159, 0.35)";
+                    ? `rgba(${lineRgb}, 0.78)`
+                    : `rgba(${accentRgb}, ${dark ? 0.48 : 0.35})`;
                 ctx.beginPath();
                 ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
                 ctx.fill();
@@ -107,6 +111,7 @@
         hero.addEventListener("pointerleave", () => { pointer = null; });
 
         window.addEventListener("resize", resize, { passive: true });
+        window.addEventListener("theme:changed", () => { if (reduceMotion) draw(true); });
         if ("IntersectionObserver" in window) {
             new IntersectionObserver(entries => {
                 heroVisible = entries[0].isIntersecting;
@@ -122,15 +127,15 @@
     (function initPortraitTilt() {
         const stage = document.getElementById("hero-image-stage");
         const card = stage && stage.querySelector(".image-container");
-        if (!stage || !card || reduceMotion) return;
+        if (!stage || !card) return;
 
         stage.addEventListener("pointermove", e => {
             if (e.pointerType === "touch") return;
             const rect = card.getBoundingClientRect();
             const x = (e.clientX - rect.left) / rect.width - 0.5;
             const y = (e.clientY - rect.top) / rect.height - 0.5;
-            card.style.transition = "transform 0.15s ease-out";
-            card.style.transform = `perspective(900px) rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg) translateY(-4px)`;
+            card.style.transition = "transform 0.14s ease-out";
+            card.style.transform = `perspective(900px) rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg) translateY(-3px)`;
         });
 
         stage.addEventListener("pointerleave", () => {
@@ -182,7 +187,7 @@
     /* ---------- 4. SCROLL REVEALS ---------- */
     (function initReveals() {
         const targets = document.querySelectorAll(
-            ".about-wrapper, .skill-card, .cert-card, .upcoming-section, .upcoming-project-card, .projects-footer, .contact-content"
+            ".about-layout, .preview-highlights > div, .skill-row, .learning-details, .cert-card, .upcoming-section, .projects-footer, .contact-layout"
         );
         if (reduceMotion || !("IntersectionObserver" in window)) return;
 
@@ -193,53 +198,16 @@
                     observer.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.1 });
+        }, { threshold: 0.08 });
 
         targets.forEach((el, i) => {
             el.classList.add("reveal-item");
-            el.style.transitionDelay = `${(i % 3) * 80}ms`;
+            el.style.transitionDelay = `${(i % 3) * 70}ms`;
             observer.observe(el);
         });
     })();
 
-    /* ---------- 5. SKILL HIGHLIGHT FILTERS ---------- */
-    (function initSkillFilters() {
-        const buttons = document.querySelectorAll("[data-skill-filter]");
-        const grid = document.querySelector(".skills-grid");
-        const status = document.getElementById("skill-filter-status");
-        if (!buttons.length || !grid) return;
-
-        buttons.forEach(btn => {
-            btn.addEventListener("click", () => {
-                buttons.forEach(b => b.classList.remove("active"));
-                btn.classList.add("active");
-
-                const filter = btn.dataset.skillFilter;
-                const allTags = grid.querySelectorAll(".tag");
-                allTags.forEach(tag => tag.classList.remove("tag-match"));
-
-                if (filter === "all") {
-                    grid.classList.remove("has-filter");
-                    if (status) status.textContent = "";
-                    return;
-                }
-
-                let count = 0;
-                allTags.forEach(tag => {
-                    if (tag.classList.contains(filter)) {
-                        tag.classList.add("tag-match");
-                        count++;
-                    }
-                });
-                grid.classList.add("has-filter");
-                if (status) {
-                    status.textContent = `Highlighting ${count} ${btn.textContent.trim()} tags across your roadmap. Click “All skills” to reset.`;
-                }
-            });
-        });
-    })();
-
-    /* ---------- 6. PROJECT FILTERS + QUICK VIEW MODAL ---------- */
+    /* ---------- 5. PROJECT FILTERS + QUICK VIEW MODAL ---------- */
     (function initProjectsInteractive() {
         const container = document.getElementById("projects-container");
         const modal = document.getElementById("project-modal");
@@ -249,8 +217,11 @@
         let lastFocused = null;
 
         function classify(project) {
+            if (Array.isArray(project.categories) && project.categories.length > 0) {
+                return project.categories;
+            }
             const tech = ((project.technologies || []).join(" ") + " " + (project.language || "") + " " + (project.name || "")).toLowerCase();
-            const systemTerms = ["linux", "bash", "shell", "fastapi", "docker", "uvicorn", "asyncio", "monitoring"];
+            const systemTerms = ["linux", "bash", "shell", "python", "fastapi", "docker", "uvicorn", "asyncio", "monitoring", "simulation", "mpc", "ci/cd"];
             const webTerms = ["next.js", "react", "javascript", "html", "typescript"];
             const categories = [];
             if (systemTerms.some(term => tech.includes(term))) categories.push("systems");

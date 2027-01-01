@@ -5,14 +5,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ashikur Rahman | Portfolio</title>
+    <meta name="description" content="Portfolio of Ashikur Rahman — CSE student in Dhaka, Bangladesh focused on DevOps, cloud engineering, Linux systems, Python simulation, and full-stack web apps.">
+    <meta property="og:title" content="Ashikur Rahman | DevOps &amp; Cloud Engineer">
+    <meta property="og:description" content="Explore GridForge, TrustChain, Night Watch, Linux System Monitor, Coaching OS, and CampusOS — plus Ashikur's DevOps and AWS learning roadmap.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ashikur14r.github.io/portfolio/">
+    <meta property="og:image" content="https://ashikur14r.github.io/portfolio/images/portfolio-preview.jpg">
+    <meta name="theme-color" content="#0969cf">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230969cf'/%3E%3Cstop offset='100%25' stop-color='%23078b9f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M20 42h25a9 9 0 0 0 1-17.9A12 12 0 0 0 23 21a10 10 0 0 0-3 21z' fill='%23ffffff'/%3E%3C/svg%3E">
     
     <link rel="stylesheet" href="css/style.css?v=skill-priority-order-20261216">
     <link rel="stylesheet" href="css/portfolio.css?v=web-experience-1">
-    <link rel="stylesheet" href="css/site-enhancements.css?v=1">
+    <link rel="stylesheet" href="css/site-enhancements.css?v=9">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script>
         try {
-            if (localStorage.getItem("portfolio-theme") === "dark") {
+            var savedTheme = localStorage.getItem("portfolio-theme");
+            if (savedTheme === "dark" || savedTheme === "light") {
+                document.documentElement.dataset.theme = savedTheme;
+            } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
                 document.documentElement.dataset.theme = "dark";
             }
         } catch (_) {}
@@ -49,6 +60,7 @@
 
     <!-- ================= HERO SECTION ================= -->
     <section class="hero" id="home">
+        <canvas id="network-canvas" class="network-canvas" aria-hidden="true"></canvas>
         <div class="container hero-container">
             <div class="hero-wrapper">
                 
@@ -63,7 +75,7 @@
                     </h1>
                     
                     <div class="role-text">
-                        <p id="typing-text">Aspiring DevOps Engineer</p>
+                        <p id="typing-text">Aspiring DevOps Engineer</p><span class="typing-cursor" aria-hidden="true"></span>
                     </div>
                     
                     <p class="hero-description">
@@ -82,14 +94,11 @@
 
                 <!-- Right Image -->
                 <div class="hero-image" id="hero-image-stage">
-                    <svg class="preview-orbit" viewBox="0 0 460 460" fill="none" aria-hidden="true">
-                        <circle class="preview-orbit-ring" cx="230" cy="230" r="207" stroke-dasharray="5 8"/>
-                        <circle class="preview-orbit-ring inner" cx="230" cy="230" r="172"/>
-                        <g class="preview-orbit-dot"><circle cx="230" cy="23" r="5"/></g>
-                        <g class="preview-orbit-dot second"><circle cx="402" cy="230" r="4"/></g>
-                    </svg>
-                    <div class="image-container">
-                        <img src="images/ashikur.webp" alt="Ashikur Rahman">
+                    <div class="avatar-aura" aria-hidden="true"></div>
+                    <div class="avatar-frame">
+                        <div class="image-container">
+                            <img src="images/ashikur.webp" alt="Ashikur Rahman">
+                        </div>
                     </div>
                 </div>
 
@@ -105,12 +114,12 @@
                 <h2>About me</h2>
             </div>
             <div class="about-story">
-                <p class="about-lead">I’m Ashikur Rahman, a Computer Science and Engineering student interested in DevOps, cloud engineering and web development.</p>
-                <p>I’ve built web applications including CampusOS, TrustChain and Coaching OS, using AI tools to support development. I’ve worked with React, Next.js and databases while exploring deployment and system operations. My main focus is DevOps and cloud engineering, and I’m open to small web development projects.</p>
+                <p class="about-lead">I’m Ashikur Rahman, a Computer Science and Engineering student focused on DevOps, cloud engineering and reliable systems.</p>
+                <p>I’ve shipped projects across systems simulation, backend APIs and full-stack web apps — including <strong>GridForge</strong>, <strong>TrustChain</strong>, <strong>Night Watch</strong>, <strong>Coaching OS</strong>, <strong>CampusOS</strong> and <strong>Linux System Monitor</strong>. Alongside React, Next.js, Python and databases, I spend most of my time strengthening Linux, networking and AWS fundamentals, and I’m open to DevOps, cloud and small web development projects.</p>
             </div>
         </div>
         <div class="container preview-highlights" aria-label="Portfolio highlights">
-            <div><strong id="preview-project-count">7</strong><span>Featured projects</span></div>
+            <div><strong id="preview-project-count">8</strong><span>Featured projects</span></div>
             <div><strong>3</strong><span>Completed certificates</span></div>
             <div><strong>2</strong><span>Hackathon projects</span></div>
         </div>
@@ -127,23 +136,23 @@
             <div class="skill-list">
                 <div class="skill-row">
                     <div><h3>Systems &amp; automation</h3><p>Core tools</p></div>
-                    <div class="compact-tags"><span class="core">Linux</span><span class="core">Bash</span><span class="core">Python</span><span class="core">Git / GitHub</span></div>
+                    <div class="compact-tags"><span class="core">Linux</span><span class="core">Bash</span><span class="core">Python</span><span class="core">Git / GitHub</span><span>Docker (learning)</span></div>
                 </div>
                 <div class="skill-row">
                     <div><h3>Networking</h3><p>Hands-on labs</p></div>
                     <div class="compact-tags"><span>2-VM Lab</span><span>Static IPs</span><span>ping</span><span>traceroute</span><span>nslookup</span><span>tcpdump</span><span>UFW / iptables</span></div>
                 </div>
                 <div class="skill-row">
-                    <div><h3>Cloud</h3><p>Currently learning</p></div>
-                    <div class="compact-tags"><span class="core">AWS</span><span>VPC</span><span>EC2</span><span>RDS</span><span>Load Balancer</span></div>
+                    <div><h3>Cloud &amp; CI/CD</h3><p>Currently learning</p></div>
+                    <div class="compact-tags"><span class="core">AWS</span><span>VPC</span><span>EC2</span><span>RDS</span><span>Load Balancer</span><span>GitHub Actions</span></div>
                 </div>
                 <div class="skill-row">
-                    <div><h3>Web development</h3><p>Project experience</p></div>
-                    <div class="compact-tags"><span>React</span><span>Next.js</span><span>JavaScript / TypeScript</span><span>HTML5</span><span>CSS3</span><span>Bootstrap</span></div>
+                    <div><h3>Web &amp; APIs</h3><p>Project experience</p></div>
+                    <div class="compact-tags"><span>React</span><span>Next.js</span><span>TypeScript</span><span>FastAPI</span><span>Tailwind CSS</span><span>JavaScript</span><span>HTML5 / CSS3</span></div>
                 </div>
                 <div class="skill-row">
                     <div><h3>Databases &amp; ORMs</h3><p>Supporting skills</p></div>
-                    <div class="compact-tags"><span>MySQL</span><span>PostgreSQL</span><span>Supabase</span><span>Prisma</span><span>Drizzle</span></div>
+                    <div class="compact-tags"><span>MySQL</span><span>PostgreSQL</span><span>Supabase</span><span>Prisma</span><span>Drizzle</span><span>SQLite</span></div>
                 </div>
                 <div class="skill-row">
                     <div><h3>Other languages &amp; tools</h3><p>Supporting skills</p></div>
@@ -172,7 +181,8 @@
     <!-- ================= CERTIFICATIONS SECTION ================= -->
     <section class="certifications" id="certifications">
         <div class="container">
-            <h2 class="section-title">Certifications & Training</h2>
+            <p class="preview-kicker">Credentials</p>
+            <h2 class="section-title">Certifications &amp; Training</h2>
 
             <div class="cert-grid">
                 <div class="cert-card">
@@ -224,12 +234,12 @@
                 <h3>Upcoming Certifications</h3>
                 <div class="upcoming-list">
                     <div class="upcoming-item">
-                        <i class="fas fa-target"></i>
+                        <i class="fas fa-bullseye" aria-hidden="true"></i>
                         <span>AWS Certified Cloud Practitioner</span>
                         <span class="status planned">Planned</span>
                     </div>
                     <div class="upcoming-item">
-                        <i class="fas fa-target"></i>
+                        <i class="fas fa-bullseye" aria-hidden="true"></i>
                         <span>AWS Solutions Architect - Associate</span>
                         <span class="status planned">Planned</span>
                     </div>
@@ -241,6 +251,7 @@
     <!-- ================= PROJECTS SECTION ================= -->
     <section class="projects" id="projects">
         <div class="container">
+            <p class="preview-kicker">Work</p>
             <h2 class="section-title">Featured Projects</h2>
 
             <div class="project-toolbar">
@@ -260,21 +271,8 @@
             </div>
 
             <div class="projects-footer">
-                <p>Explore more on <a href="https://github.com/Ashikur14r" target="_blank">GitHub <i class="fas fa-external-link-alt"></i></a></p>
+                <p>Explore more on <a href="https://github.com/Ashikur14r" target="_blank" rel="noopener noreferrer">GitHub <i class="fas fa-external-link-alt" aria-hidden="true"></i></a></p>
             </div>
-
-            <details class="monitor-demo">
-                <summary>Explore Linux System Monitor output</summary>
-                <p>Choose a view to see an example of the information the monitor reports. These values are illustrative.</p>
-                <div class="monitor-options" role="group" aria-label="Example output view">
-                    <button type="button" data-monitor-view="cpu" aria-pressed="true">CPU &amp; memory</button>
-                    <button type="button" data-monitor-view="disk" aria-pressed="false">Disk &amp; uptime</button>
-                </div>
-                <pre id="monitor-output" aria-live="polite">SYSTEM SNAPSHOT
-CPU cores     4
-Load average  0.42, 0.38, 0.31
-Memory        3.1 GiB / 7.6 GiB</pre>
-            </details>
 
         </div>
     </section>
@@ -292,6 +290,7 @@ Memory        3.1 GiB / 7.6 GiB</pre>
                 <a href="mailto:ashikur14r@gmail.com"><span>Email</span><strong>ashikur14r@gmail.com</strong></a>
                 <a href="https://github.com/Ashikur14r" target="_blank" rel="noopener noreferrer"><span>GitHub</span><strong>github.com/Ashikur14r ↗</strong></a>
                 <a href="https://www.linkedin.com/in/ashikur14r/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><strong>linkedin.com/in/ashikur14r ↗</strong></a>
+                <a href="https://dev.to/ashikur14r" target="_blank" rel="noopener noreferrer"><span>DEV.to Blog</span><strong>dev.to/ashikur14r ↗</strong></a>
             </div>
         </div>
     </section>
@@ -330,10 +329,10 @@ Memory        3.1 GiB / 7.6 GiB</pre>
         </div>
     </div>
 
-    <script src="js/script.js?v=web-experience-1"></script>
-    <script src="js/interactive.js?v=review-fixes-2"></script>
+    <script src="js/script.js?v=5"></script>
+    <script src="js/interactive.js?v=9"></script>
     <script src="js/portfolio.js"></script>
-    <script src="js/site-enhancements.js?v=1"></script>
+    <script src="js/site-enhancements.js?v=3"></script>
 
 </body>
 
