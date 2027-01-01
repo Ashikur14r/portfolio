@@ -3,12 +3,12 @@
 ========================================================= */
 
 const GITHUB_USERNAME = "Ashikur14r";
-const PROJECT_LIMIT = 6;
 const MAX_ATTEMPTS = 3;
 const RETRY_DELAY_MS = 1500;
 
 const FEATURED_PROJECT = {
     name: "CampusOS",
+    full_name: "cpccu/Intellix",
     context: "CPCCU AI Web App Hackathon",
     description:
         "A responsive student portal that brings campus clubs and events, academic resources, helpdesk support, and lost-and-found reports into one place. Students can search and filter content, explore campus listings, and try demo workflows in Guest Mode.",
@@ -16,29 +16,86 @@ const FEATURED_PROJECT = {
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase"],
     repoUrl: "https://github.com/cpccu/Intellix",
     demoUrl: "https://intellix-psi.vercel.app",
-    bannerUrl: ""
+    bannerUrl: "https://ashikur14r.github.io/portfolio/images/campusos-preview.svg"
+};
+
+const DISCRETE_MATH_PROJECT = {
+    name: "Discrete Math Final Preparation",
+    description:
+        "A CSE 2117 study app with topic notes, practice drills, a question bank, previous-paper solutions, quizzes, and diagrams.",
+    language: "TypeScript",
+    technologies: ["React", "TypeScript", "Vite", "Tailwind CSS"],
+    repoUrl: "https://github.com/Ashikur14r/Discreate-Math-Final-Preparation",
+    demoUrl: "https://discreate-math-final-preparation.vercel.app",
+    bannerUrl: "",
+    full_name: "Ashikur14r/Discreate-Math-Final-Preparation"
 };
 
 const TRUSTCHAIN_PROJECT = {
     name: "TrustChain",
     description:
-        "A Laravel app for documenting second-hand device sales, preserving SHA-256 evidence hashes, and issuing verifiable certificates after buyer confirmation.",
-    language: "PHP",
-    technologies: ["Laravel", "PHP", "PostgreSQL", "Supabase", "Docker"],
+        "A full-stack device provenance and chain-of-custody platform for second-hand hardware. It links ownership transfers with tamper-evident SHA-256 hashes, supports stolen-device reports and disputes, and issues verifiable certificates with QR codes.",
+    language: "TypeScript",
+    technologies: ["Next.js 15", "React 19", "TypeScript", "Prisma", "SQLite", "PostgreSQL", "Tailwind CSS v4", "Docker"],
     repoUrl: "https://github.com/Ashikur14r/trustchain",
     demoUrl: "https://trustchain-rb9n.onrender.com",
-    bannerUrl: ""
+    bannerUrl: "images/trustchain-architecture.svg",
+    full_name: "Ashikur14r/trustchain"
+};
+
+const NIGHT_WATCH_PROJECT = {
+    name: "Night Watch",
+    description:
+        "A real-time banking fraud rule API that compiles plain-English rules deterministically and evaluates events with per-session isolation, idempotency, and out-of-order recovery.",
+    language: "Python",
+    technologies: ["Python", "FastAPI", "Uvicorn", "asyncio", "Render"],
+    context: "RUET CSE Fest 2K27 AI Hackathon",
+    repoUrl: "https://github.com/Ashikur14r/night-watch-api",
+    bannerUrl: "images/night-watch-architecture.svg",
+    full_name: "Ashikur14r/night-watch-api"
 };
 
 const LINUX_SYSTEM_MONITORING_PROJECT = {
-    name: "Linux System Monitoring",
+    name: "Linux System Monitor",
     description:
-        "A hands-on Linux project for monitoring system resources and reviewing system activity.",
+        "A lightweight Bash tool that reports Linux host details, CPU cores, load average, RAM, swap, disk usage, and uptime.",
     language: "Shell",
     technologies: ["Linux", "Bash", "System Monitoring"],
-    repoUrl: "https://github.com/Ashikur14r/linux-system-monitoring",
+    repoUrl: "https://github.com/Ashikur14r/linux-system-monitor",
     demoUrl: "",
-    bannerUrl: ""
+    bannerUrl: "",
+    full_name: "Ashikur14r/linux-system-monitor"
+};
+
+const COACHING_OS_PROJECT = {
+    name: "Coaching OS",
+    description:
+        "A Bangla-first management app for small coaching centers in Bangladesh. It helps staff record batch attendance, exam results and monthly fees, and keeps parents informed about student progress.",
+    language: "TypeScript",
+    technologies: ["Next.js 15", "React 19", "TypeScript", "Drizzle ORM", "PostgreSQL", "Tailwind CSS v4"],
+    repoUrl: "https://github.com/Ashikur14r/Coaching-OS",
+    full_name: "Ashikur14r/Coaching-OS"
+};
+
+const PORTFOLIO_PROJECT = {
+    name: "Portfolio",
+    description:
+        "My personal portfolio for DevOps and cloud engineering, built with HTML, CSS and JavaScript. It brings together my projects, skills and training.",
+    language: "JavaScript",
+    technologies: ["HTML", "CSS", "JavaScript"],
+    repoUrl: "https://github.com/Ashikur14r/portfolio",
+    demoUrl: "https://ashikur14r.github.io/portfolio/",
+    full_name: "Ashikur14r/portfolio"
+};
+
+const HEART_PROJECT = {
+    name: "Heart",
+    description:
+        "An interactive heart artwork experience with glowing scenes and animated strokes. The project also includes a Python desktop animation that exports PNG snapshots and GIFs.",
+    language: "Python",
+    technologies: ["JavaScript", "HTML", "CSS", "Python", "Tkinter"],
+    repoUrl: "https://github.com/Ashikur14r/Heart",
+    full_name: "Ashikur14r/Heart"
 };
 
 const PROJECT_DESCRIPTION_OVERRIDES = {
@@ -46,6 +103,10 @@ const PROJECT_DESCRIPTION_OVERRIDES = {
         "Personal portfolio website showcasing my DevOps and cloud engineering journey, skills, certifications, and hands-on projects. Built with HTML, CSS, and JavaScript.",
     "ashikur14r/ashikur14r":
         "GitHub profile README introducing my DevOps and cloud engineering journey, technical skills, certifications, learning progress, and career goals.",
+    "ashikur14r/night-watch-api":
+        "Real-time banking fraud rule API that compiles plain-English rules deterministically and evaluates events with per-session isolation, idempotency, and out-of-order recovery.",
+    "ashikur14r/discreate-math-final-preparation":
+        "A CSE 2117 study app with topic notes, practice drills, a question bank, previous-paper solutions, quizzes, and diagrams.",
     "ashikur14r/dld-midterm-preparation-":
         "Interactive Digital Logic Design midterm study guide covering number systems, complements, logic gates, Boolean algebra, SOP/POS, K-maps, and adders, with worked examples, exam questions, and interactive calculators and simulations.",
     "ashikur14r/strict-sample-landing-page":
@@ -54,10 +115,48 @@ const PROJECT_DESCRIPTION_OVERRIDES = {
         "Console number-guessing game written in C with random number generation, unlimited guesses, hints, and an attempt counter."
 };
 
+const PROJECT_CONTEXT_OVERRIDES = {
+    "ashikur14r/night-watch-api": "RUET CSE Fest 2K27 AI Hackathon"
+};
+
+const PROJECT_TYPES = {
+    "cpccu/intellix": "Full-stack web app",
+    "ashikur14r/trustchain": "Full-stack web app",
+    "ashikur14r/night-watch-api": "API",
+    "ashikur14r/linux-system-monitor": "Command-line tool",
+    "ashikur14r/coaching-os": "Full-stack web app",
+    "ashikur14r/portfolio": "Portfolio website",
+    "ashikur14r/heart": "Interactive artwork"
+};
+
+const PROJECT_BANNER_OVERRIDES = {
+    "cpccu/intellix": "images/campusos-cover.jpg",
+    "ashikur14r/heart": "images/heart-live.png",
+    "ashikur14r/coaching-os": "images/coaching-cover.jpg",
+    "ashikur14r/trustchain": "images/trustchain-architecture.svg",
+    "ashikur14r/night-watch-api": "images/night-watch-architecture.svg",
+    "ashikur14r/discreate-math-final-preparation": "images/discrete-math-preview.jpg",
+    "ashikur14r/linux-system-monitor": "images/linux-system-monitor-preview.svg",
+    "ashikur14r/portfolio": "images/portfolio-preview.jpg"
+};
+
+const PROJECT_NAME_OVERRIDES = {
+    "ashikur14r/night-watch-api": "Night Watch",
+    "ashikur14r/linux-system-monitor": "Linux System Monitor",
+    "ashikur14r/discreate-math-final-preparation": "Discrete Math Final Preparation"
+};
+
+const PROJECT_TECHNOLOGY_OVERRIDES = {
+    "ashikur14r/night-watch-api": ["Python", "FastAPI", "Uvicorn", "asyncio", "Render"],
+    "ashikur14r/discreate-math-final-preparation": ["TypeScript", "React 19", "Vite", "Tailwind CSS v4"]
+};
+
 const PROJECT_DEMO_OVERRIDES = {
     // Use the public GitHub Pages deployment because the Vercel deployment
     // currently requires Vercel authentication for visitors.
-    "ashikur14r/portfolio": "https://ashikur14r.github.io/portfolio/"
+    "ashikur14r/portfolio": "https://ashikur14r.github.io/portfolio/",
+    "ashikur14r/coaching-os": "https://coaching-os-pi.vercel.app/",
+    "ashikur14r/heart": "https://heart-amber-gamma.vercel.app/"
 };
 
 const GITHUB_API_URL =
@@ -72,17 +171,11 @@ const GITHUB_API_URL =
 const FALLBACK_PROJECTS = [
     FEATURED_PROJECT,
     TRUSTCHAIN_PROJECT,
+    NIGHT_WATCH_PROJECT,
     LINUX_SYSTEM_MONITORING_PROJECT,
-    {
-        name: "Birthday Surprise",
-        description:
-            "A small interactive website created as a personal birthday surprise project.",
-        language: "JavaScript",
-        technologies: ["HTML", "CSS", "JavaScript"],
-        repoUrl: "",
-        demoUrl: "",
-        bannerUrl: ""
-    }
+    COACHING_OS_PROJECT,
+    PORTFOLIO_PROJECT,
+    HEART_PROJECT
 ];
 
 
@@ -194,33 +287,18 @@ async function fetchGitHubProjects() {
                 throw new Error("GitHub returned an unexpected response.");
             }
 
-            // Keep CampusOS visible even though its repository belongs to
-            // the CPCCU organization rather than this portfolio's owner.
-            const projects = repositories
-                .filter(repository => repository && !repository.fork)
-                .slice(0, PROJECT_LIMIT);
-
-            if (projects.length === 0) {
-                showFallbackProjects(
-                    container,
-                    "No public repositories were returned. Showing the projects configured on this page."
-                );
-                return;
-            }
-
-            const otherProjects = projects.filter(
-                project => {
-                    const repositoryName = project.full_name?.toLowerCase();
-                    return repositoryName !== "cpccu/intellix"
-                        && repositoryName !== "ashikur14r/trustchain";
-                }
+            // Keep the curated order and descriptions even if GitHub changes
+            // repository activity or returns an empty description.
+            const repositoriesByName = new Map(
+                repositories
+                    .filter(repository => repository?.full_name && !repository.fork)
+                    .map(repository => [repository.full_name.toLowerCase(), repository])
             );
 
-            renderProjects(container, [
-                FEATURED_PROJECT,
-                TRUSTCHAIN_PROJECT,
-                ...otherProjects.slice(0, PROJECT_LIMIT - 2)
-            ]);
+            renderProjects(container, FALLBACK_PROJECTS.map(project => ({
+                ...repositoriesByName.get(project.full_name.toLowerCase()),
+                ...project
+            })));
             return;
 
         } catch (error) {
@@ -257,8 +335,14 @@ async function fetchGitHubProjects() {
 ========================================================= */
 
 function renderProjects(container, projects) {
-    const cards = projects.map(createProjectCard);
+    window.currentRenderedProjects = projects;
+    const cards = projects.map((project, index) => {
+        const card = createProjectCard(project);
+        card.dataset.projectIndex = String(index);
+        return card;
+    });
     container.replaceChildren(...cards);
+    container.dispatchEvent(new CustomEvent("projects:rendered"));
 }
 
 function showFallbackProjects(container, message) {
@@ -307,9 +391,15 @@ function createProjectCard(project) {
 
     const title = document.createElement("h3");
     title.className = "project-title";
-    title.textContent = project.name || "Untitled project";
+    const projectKey = project.full_name?.toLowerCase();
+    title.textContent = PROJECT_NAME_OVERRIDES[projectKey]
+        || project.name
+        || "Untitled project";
 
-    if (project.context) {
+    const projectContext = PROJECT_CONTEXT_OVERRIDES[projectKey]
+        || project.context;
+
+    if (projectContext) {
         const context = document.createElement("div");
         context.className = "project-context";
 
@@ -319,7 +409,7 @@ function createProjectCard(project) {
 
         const event = document.createElement("span");
         event.className = "project-context-event";
-        event.textContent = project.context;
+        event.textContent = projectContext;
 
         context.append(badge, event);
         content.appendChild(context);
@@ -332,6 +422,12 @@ function createProjectCard(project) {
         || project.description
         || "No description has been added yet.";
 
+    if (PROJECT_TYPES[projectKey]) {
+        const type = document.createElement("span");
+        type.className = "project-type";
+        type.textContent = PROJECT_TYPES[projectKey];
+        content.appendChild(type);
+    }
     content.append(title, description);
 
     const technologies = getProjectTechnologies(project);
@@ -365,7 +461,9 @@ function createProjectBanner(project) {
     banner.className = "project-banner";
     banner.style.background = getBannerGradient(project.language);
 
-    const bannerUrl = getSafeHttpUrl(project.bannerUrl);
+    const projectKey = project.full_name?.toLowerCase();
+    const bannerUrl = PROJECT_BANNER_OVERRIDES[projectKey]
+        || getSafeHttpUrl(project.bannerUrl);
 
     if (bannerUrl) {
         const image = document.createElement("img");
@@ -394,6 +492,11 @@ function addBannerIcon(banner) {
 }
 
 function getProjectTechnologies(project) {
+    const projectKey = project.full_name?.toLowerCase();
+    if (PROJECT_TECHNOLOGY_OVERRIDES[projectKey]) {
+        return PROJECT_TECHNOLOGY_OVERRIDES[projectKey];
+    }
+
     if (Array.isArray(project.technologies) && project.technologies.length > 0) {
         return project.technologies;
     }
@@ -407,16 +510,30 @@ function createProjectFooter(project) {
 
     const repositoryUrl = getSafeHttpUrl(project.html_url || project.repoUrl);
     const projectKey = project.full_name?.toLowerCase();
+    const projectDisplayName = PROJECT_NAME_OVERRIDES[projectKey] || project.name || "project";
     const demoUrl = getSafeHttpUrl(
         PROJECT_DEMO_OVERRIDES[projectKey] || project.homepage || project.demoUrl
     );
+    const architectureUrl = ["ashikur14r/trustchain", "ashikur14r/night-watch-api"].includes(projectKey)
+        ? PROJECT_BANNER_OVERRIDES[projectKey]
+        : "";
+
+    if (architectureUrl) {
+        links.appendChild(
+            createProjectLink(
+                architectureUrl,
+                "fas fa-diagram-project",
+                "View " + projectDisplayName + " architecture diagram"
+            )
+        );
+    }
 
     if (repositoryUrl) {
         links.appendChild(
             createProjectLink(
                 repositoryUrl,
                 "fab fa-github",
-                "View " + (project.name || "project") + " on GitHub"
+                "View " + projectDisplayName + " on GitHub"
             )
         );
     }
@@ -426,7 +543,7 @@ function createProjectFooter(project) {
             createProjectLink(
                 demoUrl,
                 "fas fa-external-link-alt",
-                "Open " + (project.name || "project") + " demo"
+                "Open " + projectDisplayName + " demo"
             )
         );
     }
@@ -501,7 +618,8 @@ function getBannerGradient(language) {
 
 function initializePortfolio() {
     startTypingAnimation();
-    fetchGitHubProjects();
+    const container = document.getElementById("projects-container");
+    if (container) renderProjects(container, FALLBACK_PROJECTS);
 }
 
 if (document.readyState === "loading") {

@@ -4,13 +4,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ashikur Rahman | DevOps & Cloud Engineer</title>
+    <title>Ashikur Rahman | DevOps &amp; Cloud Engineer</title>
     
-    <link rel="stylesheet" href="css/style.css?v=portfolio-campusos-20261008">
+    <link rel="stylesheet" href="css/style.css?v=skill-priority-order-20261216">
+    <link rel="stylesheet" href="css/portfolio.css?v=web-experience-1">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 
 <body>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
     <!-- ================= HEADER ================= -->
     <header class="header">
@@ -22,6 +24,7 @@
                 
                 <nav class="navbar">
                     <a href="#home">Home</a>
+
                     <a href="#about">About</a>
                     <a href="#skills">Skills</a>
                     <a href="#certifications">Certifications</a>
@@ -34,7 +37,7 @@
 
     <!-- ================= HERO SECTION ================= -->
     <section class="hero" id="home">
-        <div class="container">
+        <div class="container hero-container">
             <div class="hero-wrapper">
                 
                 <!-- Left Content -->
@@ -47,7 +50,7 @@
                     </h1>
                     
                     <div class="role-text">
-                        <p id="typing-text"></p>
+                        <p id="typing-text">Aspiring DevOps Engineer</p>
                     </div>
                     
                     <p class="hero-description">
@@ -62,26 +65,12 @@
                         <a href="#contact" class="btn btn-secondary">
                             Get In Touch
                         </a>
-                    </div>
-
-                    <div class="hero-project-slot">
-                        <a href="#upcoming-projects" class="hero-project-teaser">
-                            <span class="hero-project-icon"><i class="fas fa-terminal" aria-hidden="true"></i></span>
-                            <span class="hero-project-copy">
-                                <span class="hero-project-label">Currently Building</span>
-                                <strong>Final Shell Scripting Project: backup.sh</strong>
-                                <span class="hero-project-tech">Bash · Linux · Backups</span>
-                            </span>
-                            <i class="fas fa-arrow-right hero-project-arrow" aria-hidden="true"></i>
-                        </a>
-                    </div>
-
-                </div>
+                    </div></div>
 
                 <!-- Right Image -->
-                <div class="hero-image">
+                <div class="hero-image" id="hero-image-stage">
                     <div class="image-container">
-                        <img src="images/ashikur.png" alt="Ashikur Rahman">
+                        <img src="images/ashikur.webp" alt="Ashikur Rahman">
                     </div>
                 </div>
 
@@ -90,148 +79,72 @@
     </section>
 
     <!-- ================= ABOUT SECTION ================= -->
-    <section class="about" id="about">
-        <div class="container">
-            <h2 class="section-title">About Me</h2>
-            
-            <div class="about-wrapper">
-                <div class="about-left">
-                    <h3>Learning by building.</h3>
-                </div>
-                
-                <div class="about-right">
-                    <p>
-                        I am a Computer Science and Engineering student with a passion for <strong>DevOps, Cloud Computing, and Site Reliability Engineering</strong>. 
-                        I believe that to automate infrastructure effectively, you must understand the full stack—from code to databases to cloud networks.
-                    </p>
-
-                    <p>
-                        I learn by building projects and following a structured DevOps roadmap. I’ve completed Linux Foundations, Git & GitHub, and Networking Fundamentals. I’m now starting AWS Cloud Fundamentals, where I’ll build and deploy a two-tier web app using core AWS services.
-                    </p>
-
-                    <ul class="about-list">
-                        <li>Configured a local network with two virtual machines and static IPs</li>
-                        <li>Applied firewall rules and troubleshot connectivity</li>
-                        <li>Used ping, traceroute, nslookup, and tcpdump to diagnose network issues</li>
-                    </ul>
-
-                    <p class="about-quote">
-                        <strong>"Reliability is not an accident. It's engineered."</strong>
-                    </p>
-                </div>
+    <section class="about editorial-about" id="about">
+        <div class="container about-layout">
+            <div class="about-heading">
+                <p class="preview-kicker">Profile</p>
+                <h2>About me</h2>
+            </div>
+            <div class="about-story">
+                <p class="about-lead">I’m Ashikur Rahman, a Computer Science and Engineering student interested in DevOps, cloud engineering and web development.</p>
+                <p>I’ve built web applications including CampusOS, TrustChain and Coaching OS, using AI tools to support development. I’ve worked with React, Next.js and databases while exploring deployment and system operations. My main focus is DevOps and cloud engineering, and I’m open to small web development projects.</p>
             </div>
         </div>
     </section>
 
     <!-- ================= SKILLS SECTION ================= -->
-    <section class="skills" id="skills">
+    <section class="skills compact-skills" id="skills">
         <div class="container">
-            <h2 class="section-title">Skills & Learning Roadmap</h2>
-            
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <h3 class="skill-title">
-                        <i class="fas fa-check-circle"></i> Skills I Know
-                    </h3>
-
-                    <div class="skill-subgroup">
-                        <h4 class="skill-subtitle">Programming & Web</h4>
-                        <div class="skill-tags">
-                            <span class="tag tag-lang">PHP</span>
-                            <span class="tag tag-lang">Laravel</span>
-                            <span class="tag tag-lang">Python</span>
-                            <span class="tag tag-lang">JavaScript</span>
-                            <span class="tag tag-lang">Java</span>
-                            <span class="tag tag-lang">C/C++</span>
-                            <span class="tag tag-lang">Bash</span>
-                            <span class="tag tag-frontend">HTML5</span>
-                            <span class="tag tag-frontend">CSS3</span>
-                            <span class="tag tag-frontend">Bootstrap</span>
-                        </div>
-                    </div>
-
-                    <div class="skill-subgroup">
-                        <h4 class="skill-subtitle">Systems, Data & Tools</h4>
-                        <div class="skill-tags">
-                            <span class="tag tag-infra">Linux</span>
-                            <span class="tag tag-infra">Git/GitHub</span>
-                            <span class="tag tag-db">MySQL</span>
-                            <span class="tag tag-db">PostgreSQL</span>
-                            <span class="tag tag-db">Supabase</span>
-                            <span class="tag tag-tools">VS Code</span>
-                            <span class="tag tag-tools">Apache</span>
-                        </div>
-                    </div>
-
-                    <div class="skill-subgroup">
-                        <h4 class="skill-subtitle">Networking Fundamentals</h4>
-                        <div class="skill-tags">
-                            <span class="tag tag-infra">2-VM Lab</span>
-                            <span class="tag tag-infra">Static IPs</span>
-                            <span class="tag tag-infra">UFW / iptables</span>
-                            <span class="tag tag-infra">ping</span>
-                            <span class="tag tag-infra">traceroute</span>
-                            <span class="tag tag-infra">nslookup</span>
-                            <span class="tag tag-infra">tcpdump</span>
-                        </div>
-                    </div>
+            <div class="skills-heading">
+                <p class="preview-kicker">Skills</p>
+                <h2>Tools and learning</h2>
+                <p>My core tools come first, followed by supporting skills and my learning plan.</p>
+            </div>
+            <div class="skill-list">
+                <div class="skill-row">
+                    <div><h3>Systems &amp; automation</h3><p>Core tools</p></div>
+                    <div class="compact-tags"><span class="core">Linux</span><span class="core">Bash</span><span class="core">Python</span><span class="core">Git / GitHub</span></div>
                 </div>
-
-                <div class="skill-card">
-                    <h3 class="skill-title">
-                        <i class="fas fa-cloud"></i> Currently Learning
-                    </h3>
-                    <h4 class="skill-subtitle">AWS Cloud Fundamentals</h4>
-                    <div class="skill-tags">
-                        <span class="tag tag-aws">AWS</span>
-                        <span class="tag tag-aws">VPC & Subnets</span>
-                        <span class="tag tag-aws">EC2</span>
-                        <span class="tag tag-aws">RDS</span>
-                        <span class="tag tag-aws">Application Load Balancer</span>
-                        <span class="tag tag-aws">Security Groups</span>
-                    </div>
+                <div class="skill-row">
+                    <div><h3>Networking</h3><p>Hands-on labs</p></div>
+                    <div class="compact-tags"><span>2-VM Lab</span><span>Static IPs</span><span>ping</span><span>traceroute</span><span>nslookup</span><span>tcpdump</span><span>UFW / iptables</span></div>
                 </div>
-
-                <div class="skill-card">
-                    <h3 class="skill-title">
-                        <i class="fas fa-graduation-cap"></i> Future Learning
-                    </h3>
-                    <div class="skill-subgroup">
-                        <h4 class="skill-subtitle">Cloud & Automation</h4>
-                        <div class="skill-tags">
-                            <span class="tag tag-aws">S3 + DynamoDB State</span>
-                            <span class="tag tag-devops">Docker & ECR</span>
-                            <span class="tag tag-devops">Terraform</span>
-                            <span class="tag tag-devops">Ansible</span>
-                            <span class="tag tag-tools">Nginx / systemd</span>
-                        </div>
-                    </div>
-                    <div class="skill-subgroup">
-                        <h4 class="skill-subtitle">Delivery & Orchestration</h4>
-                        <div class="skill-tags">
-                            <span class="tag tag-devops">GitHub Actions</span>
-                            <span class="tag tag-devops">Kubernetes</span>
-                            <span class="tag tag-devops">Helm</span>
-                            <span class="tag tag-devops">Minikube / Kind / EKS</span>
-                        </div>
-                    </div>
-                    <div class="skill-subgroup">
-                        <h4 class="skill-subtitle">Observability, Security & SRE</h4>
-                        <div class="skill-tags">
-                            <span class="tag tag-tools">Prometheus & Grafana</span>
-                            <span class="tag tag-tools">OpenTelemetry</span>
-                            <span class="tag tag-tools">Jaeger / Tempo</span>
-                            <span class="tag tag-devops">Trivy</span>
-                            <span class="tag tag-devops">Checkov / tfsec</span>
-                            <span class="tag tag-tools">SLIs / SLOs</span>
-                        </div>
-                    </div>
+                <div class="skill-row">
+                    <div><h3>Cloud</h3><p>Currently learning</p></div>
+                    <div class="compact-tags"><span class="core">AWS</span><span>VPC</span><span>EC2</span><span>RDS</span><span>Load Balancer</span></div>
+                </div>
+                <div class="skill-row">
+                    <div><h3>Web development</h3><p>Project experience</p></div>
+                    <div class="compact-tags"><span>React</span><span>Next.js</span><span>JavaScript / TypeScript</span><span>HTML5</span><span>CSS3</span><span>Bootstrap</span></div>
+                </div>
+                <div class="skill-row">
+                    <div><h3>Databases &amp; ORMs</h3><p>Supporting skills</p></div>
+                    <div class="compact-tags"><span>MySQL</span><span>PostgreSQL</span><span>Supabase</span><span>Prisma</span><span>Drizzle</span></div>
+                </div>
+                <div class="skill-row">
+                    <div><h3>Other languages</h3><p>Supporting skills</p></div>
+                    <div class="compact-tags"><span>PHP</span><span>Java</span><span>C/C++</span></div>
                 </div>
             </div>
-
+            <details class="learning-details cloud-learning" id="cloud-path">
+                <summary>Learning roadmap <span>Linux, networking and AWS</span></summary>
+                <div class="cloud-path-panel">
+                    <div class="cloud-steps" role="group" aria-label="Cloud learning stages">
+                        <button type="button" class="cloud-step" data-cloud-step="linux" aria-pressed="true"><span class="cloud-step-icon"><i class="fas fa-terminal" aria-hidden="true"></i></span><span><strong>Linux &amp; Bash</strong><small>Foundations</small></span></button>
+                        <span class="cloud-connector" aria-hidden="true">→</span>
+                        <button type="button" class="cloud-step" data-cloud-step="network" aria-pressed="false"><span class="cloud-step-icon"><i class="fas fa-network-wired" aria-hidden="true"></i></span><span><strong>Networking</strong><small>Hands-on labs</small></span></button>
+                        <span class="cloud-connector" aria-hidden="true">→</span>
+                        <button type="button" class="cloud-step" data-cloud-step="aws" aria-pressed="false"><span class="cloud-step-icon"><i class="fas fa-cloud" aria-hidden="true"></i></span><span><strong>AWS Cloud</strong><small>Currently learning</small></span></button>
+                    </div>
+                    <div class="cloud-detail" aria-live="polite"><span class="cloud-detail-status" id="cloud-status">Foundations</span><p id="cloud-caption-text">Linux and Bash for automation, command line tasks and system monitoring.</p></div>
+                </div>
+                <div class="roadmap-next">
+                    <h3>Planned learning</h3>
+                    <div class="compact-tags"><span>Docker &amp; ECR</span><span>Terraform</span><span>Ansible</span><span>Nginx / systemd</span><span>GitHub Actions</span><span>Kubernetes</span><span>Helm</span><span>Prometheus &amp; Grafana</span><span>OpenTelemetry</span><span>SLIs / SLOs</span></div>
+                </div>
+            </details>
         </div>
     </section>
-
     <!-- ================= CERTIFICATIONS SECTION ================= -->
     <section class="certifications" id="certifications">
         <div class="container">
@@ -240,12 +153,13 @@
             <div class="cert-grid">
                 <div class="cert-card">
                     <div class="cert-icon ibm">
-                        <i class="fab fa-linux"></i>
+                        <i class="fas fa-certificate" aria-hidden="true"></i>
                     </div>
                     <h3>Introduction to Cloud Computing</h3>
                     <p class="cert-issuer">IBM SkillsBuild</p>
                     <p class="cert-date">
-                        <i class="fas fa-calendar"></i> Completed Sep 2026
+                        <span class="cert-completed"><i class="fas fa-check" aria-hidden="true"></i> Completed</span>
+                        <small>Sep 2026</small>
                     </p>
                     <p class="cert-description">
                         Cloud deployment models, services, and infrastructure basics
@@ -259,7 +173,7 @@
                     <h3>Web Design</h3>
                     <p class="cert-issuer">CERT - Government of Bangladesh</p>
                     <p class="cert-date">
-                        <i class="fas fa-check-circle"></i> Certified
+                        <span class="cert-completed"><i class="fas fa-check" aria-hidden="true"></i> Completed</span>
                     </p>
                     <p class="cert-description">
                         Frontend development with responsive design principles
@@ -273,7 +187,8 @@
                     <h3>Cisco Packet Tracer</h3>
                     <p class="cert-issuer">Cisco Networking Academy</p>
                     <p class="cert-date">
-                        <i class="fas fa-calendar"></i> Completed Jul 2026
+                        <span class="cert-completed"><i class="fas fa-check" aria-hidden="true"></i> Completed</span>
+                        <small>Jul 2026</small>
                     </p>
                     <p class="cert-description">
                         Network design, IP addressing, and DHCP configuration
@@ -287,7 +202,7 @@
                     <div class="upcoming-item">
                         <i class="fas fa-target"></i>
                         <span>AWS Certified Cloud Practitioner</span>
-                        <span class="status in-progress">In Progress</span>
+                        <span class="status planned">Planned</span>
                     </div>
                     <div class="upcoming-item">
                         <i class="fas fa-target"></i>
@@ -303,6 +218,15 @@
     <section class="projects" id="projects">
         <div class="container">
             <h2 class="section-title">Featured Projects</h2>
+
+            <div class="project-toolbar">
+                <div class="filter-bar" role="group" aria-label="Filter projects">
+                    <button type="button" class="filter-btn active" data-project-filter="all">All projects</button>
+                    <button type="button" class="filter-btn" data-project-filter="web">Web apps</button>
+                    <button type="button" class="filter-btn" data-project-filter="systems">Systems &amp; APIs</button>
+                </div>
+                <p class="project-hint"><i class="fas fa-hand-pointer"></i> Click a card or “Quick view” for details</p>
+            </div>
             
             <div id="projects-container" class="projects-grid">
                 <div class="loading-message">
@@ -315,90 +239,63 @@
                 <p>Explore more on <a href="https://github.com/Ashikur14r" target="_blank">GitHub <i class="fas fa-external-link-alt"></i></a></p>
             </div>
 
-            <div class="upcoming-projects" id="upcoming-projects">
-                <h2 class="section-title">Current Project</h2>
-                <div class="upcoming-projects-grid">
-                    <article class="upcoming-project-card">
-                        <div class="upcoming-project-card-header">
-                            <div class="upcoming-project-icon"><i class="fas fa-box-archive" aria-hidden="true"></i></div>
-                            <span class="status in-progress">In Progress</span>
-                        </div>
-                        <h3>Final Shell Scripting Project: backup.sh</h3>
-                        <h4>Tech Stack</h4>
-                        <div class="upcoming-project-tags">
-                            <span>Bash Scripting</span>
-                            <span>Linux</span>
-                            <span>File Backups</span>
-                        </div>
-                        <h4>Project</h4>
-                        <p>Building a Bash script to create backups of selected files and directories on Linux.</p>
-                    </article>
-                </div>
-            </div>
         </div>
     </section>
 
     <!-- ================= CONTACT SECTION ================= -->
-    <section class="contact" id="contact">
-        <div class="container">
-            <div class="contact-content">
-                <h2>Let's build something <span>great together</span></h2>
-                <p>
-                    Have a project, opportunity, or just want to chat about DevOps and Cloud? 
-                    I'd love to hear from you!
-                </p>
-
-                <div class="contact-buttons">
-                    <a href="mailto:ashikur14r@gmail.com" class="btn btn-primary">
-                        <i class="fas fa-envelope"></i> Send Email
-                    </a>
-                    <a href="https://www.linkedin.com/in/ashikur14r/" target="_blank" class="btn btn-secondary">
-                        <i class="fab fa-linkedin"></i> Connect on LinkedIn
-                    </a>
-                </div>
-
-                <div class="contact-info">
-                    <div class="info-box">
-                        <i class="fas fa-envelope"></i>
-                        <div>
-                            <p class="label">Email</p>
-                            <p>ashikur14r@gmail.com</p>
-                        </div>
-                    </div>
-                    <div class="info-box">
-                        <i class="fab fa-github"></i>
-                        <div>
-                            <p class="label">GitHub</p>
-                            <p><a href="https://github.com/Ashikur14r" target="_blank">github.com/Ashikur14r</a></p>
-                        </div>
-                    </div>
-                    <div class="info-box">
-                        <i class="fab fa-linkedin"></i>
-                        <div>
-                            <p class="label">LinkedIn</p>
-                            <p><a href="https://www.linkedin.com/in/ashikur14r/" target="_blank">linkedin.com/in/ashikur14r</a></p>
-                        </div>
-                    </div>
-                </div>
+    <section class="contact compact-contact" id="contact">
+        <div class="container contact-layout">
+            <div>
+                <p class="preview-kicker">Contact</p>
+                <h2>Get in touch</h2>
+                <p>Have a project or opportunity in mind? I’d be glad to hear from you.</p>
+                <a href="mailto:ashikur14r@gmail.com" class="btn btn-primary"><i class="fas fa-envelope" aria-hidden="true"></i> Send email</a>
+            </div>
+            <div class="contact-links">
+                <a href="mailto:ashikur14r@gmail.com"><span>Email</span><strong>ashikur14r@gmail.com</strong></a>
+                <a href="https://github.com/Ashikur14r" target="_blank" rel="noopener noreferrer"><span>GitHub</span><strong>github.com/Ashikur14r ↗</strong></a>
+                <a href="https://www.linkedin.com/in/ashikur14r/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><strong>linkedin.com/in/ashikur14r ↗</strong></a>
             </div>
         </div>
     </section>
-
     <!-- ================= FOOTER ================= -->
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
-                <p>&copy; 2026 Ashikur Rahman. All rights reserved.</p>
+                <p>&copy; <span id="footer-year">2027</span> Ashikur Rahman. All rights reserved.</p>
                 <div class="footer-links">
-                    <a href="https://github.com/Ashikur14r" target="_blank"><i class="fab fa-github"></i></a>
-                    <a href="https://www.linkedin.com/in/ashikur14r/" target="_blank"><i class="fab fa-linkedin"></i></a>
-                    <a href="https://dev.to/ashikur14r" target="_blank"><i class="fab fa-dev"></i></a>
+                    <a href="https://github.com/Ashikur14r" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                    <a href="https://www.linkedin.com/in/ashikur14r/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+                    <a href="https://dev.to/ashikur14r" target="_blank" rel="noopener noreferrer" aria-label="DEV Community"><i class="fab fa-dev" aria-hidden="true"></i></a>
                 </div>
             </div>
         </div>
     </footer>
 
-    <script src="js/script.js?v=monitoring-fallback-20261123"></script>
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <div class="project-modal" id="project-modal" hidden>
+        <div class="project-modal-backdrop" data-close-modal></div>
+        <div class="project-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
+            <button class="modal-close" type="button" aria-label="Close project details" data-close-modal>
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-banner" id="modal-banner"></div>
+            <div class="modal-body">
+                <div class="modal-context" id="modal-context"></div>
+                <h3 id="modal-project-title"></h3>
+                <p id="modal-project-desc"></p>
+                <div class="modal-tags" id="modal-tags"></div>
+                <div class="modal-actions" id="modal-actions"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js?v=web-experience-1"></script>
+    <script src="js/interactive.js?v=review-fixes-1"></script>
+    <script src="js/portfolio.js"></script>
 
 </body>
 
