@@ -63,10 +63,18 @@
     });
 
     const contact = document.getElementById("contact");
+    const footer = document.querySelector(".footer");
     const backToTop = document.getElementById("back-to-top");
-    if (contact && backToTop && "IntersectionObserver" in window) {
-        new IntersectionObserver(([entry]) => {
-            backToTop.classList.toggle("near-contact", entry.isIntersecting);
-        }).observe(contact);
+    if (backToTop && "IntersectionObserver" in window) {
+        const visibleBottom = new Set();
+        const bottomObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) visibleBottom.add(entry.target);
+                else visibleBottom.delete(entry.target);
+            });
+            backToTop.classList.toggle("near-contact", visibleBottom.size > 0);
+        });
+        if (contact) bottomObserver.observe(contact);
+        if (footer) bottomObserver.observe(footer);
     }
 })();
