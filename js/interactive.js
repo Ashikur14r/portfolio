@@ -289,7 +289,8 @@
             const card = container.querySelector(`.project-card[data-project-index="${index}"]`);
             const cardTitle = card?.querySelector(".project-title")?.textContent || project.name;
             const cardDesc = card?.querySelector(".project-description")?.textContent || project.description || "";
-            const contextEl = card?.querySelector(".project-context")?.textContent || "";
+            const contextNode = card?.querySelector(".project-context");
+            const contextEl = contextNode ? [...contextNode.children].map(item => item.textContent.trim()).join(" · ") : "";
 
             document.getElementById("modal-project-title").textContent = cardTitle;
             document.getElementById("modal-project-desc").textContent = cardDesc;

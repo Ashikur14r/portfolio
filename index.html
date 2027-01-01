@@ -1,14 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ashikur Rahman | DevOps &amp; Cloud Engineer</title>
+    <title>Ashikur Rahman | Portfolio</title>
     
     <link rel="stylesheet" href="css/style.css?v=skill-priority-order-20261216">
     <link rel="stylesheet" href="css/portfolio.css?v=web-experience-1">
+    <link rel="stylesheet" href="css/site-enhancements.css?v=1">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        try {
+            if (localStorage.getItem("portfolio-theme") === "dark") {
+                document.documentElement.dataset.theme = "dark";
+            }
+        } catch (_) {}
+    </script>
 </head>
 
 <body>
@@ -18,11 +26,11 @@
     <header class="header">
         <div class="container">
             <div class="header-content">
-                <div class="logo">
+                <a class="logo" href="#home" aria-label="Ashikur Rahman home">
                     <i class="fas fa-cloud"></i> ASHIKUR
-                </div>
+                </a>
                 
-                <nav class="navbar">
+                <nav class="navbar" id="primary-nav" aria-label="Primary navigation">
                     <a href="#home">Home</a>
 
                     <a href="#about">About</a>
@@ -31,6 +39,10 @@
                     <a href="#projects">Projects</a>
                     <a href="#contact">Contact</a>
                 </nav>
+                <div class="preview-controls">
+                    <button type="button" id="preview-theme-toggle" aria-label="Switch to dark mode" title="Toggle theme"><span aria-hidden="true">☾</span></button>
+                    <button type="button" id="preview-menu-toggle" aria-label="Toggle navigation menu" aria-controls="primary-nav" aria-expanded="false"><span aria-hidden="true">☰</span></button>
+                </div>
             </div>
         </div>
     </header>
@@ -42,6 +54,7 @@
                 
                 <!-- Left Content -->
                 <div class="hero-content">
+                    <p class="preview-availability"><span aria-hidden="true"></span> Open to DevOps, Cloud &amp; Web projects</p>
                     <p class="small-title">Hello, I'm</p>
                     
                     <h1 class="hero-title">
@@ -69,6 +82,12 @@
 
                 <!-- Right Image -->
                 <div class="hero-image" id="hero-image-stage">
+                    <svg class="preview-orbit" viewBox="0 0 460 460" fill="none" aria-hidden="true">
+                        <circle class="preview-orbit-ring" cx="230" cy="230" r="207" stroke-dasharray="5 8"/>
+                        <circle class="preview-orbit-ring inner" cx="230" cy="230" r="172"/>
+                        <g class="preview-orbit-dot"><circle cx="230" cy="23" r="5"/></g>
+                        <g class="preview-orbit-dot second"><circle cx="402" cy="230" r="4"/></g>
+                    </svg>
                     <div class="image-container">
                         <img src="images/ashikur.webp" alt="Ashikur Rahman">
                     </div>
@@ -89,6 +108,11 @@
                 <p class="about-lead">I’m Ashikur Rahman, a Computer Science and Engineering student interested in DevOps, cloud engineering and web development.</p>
                 <p>I’ve built web applications including CampusOS, TrustChain and Coaching OS, using AI tools to support development. I’ve worked with React, Next.js and databases while exploring deployment and system operations. My main focus is DevOps and cloud engineering, and I’m open to small web development projects.</p>
             </div>
+        </div>
+        <div class="container preview-highlights" aria-label="Portfolio highlights">
+            <div><strong id="preview-project-count">7</strong><span>Featured projects</span></div>
+            <div><strong>3</strong><span>Completed certificates</span></div>
+            <div><strong>2</strong><span>Hackathon projects</span></div>
         </div>
     </section>
 
@@ -221,9 +245,9 @@
 
             <div class="project-toolbar">
                 <div class="filter-bar" role="group" aria-label="Filter projects">
-                    <button type="button" class="filter-btn active" data-project-filter="all">All projects</button>
-                    <button type="button" class="filter-btn" data-project-filter="web">Web apps</button>
-                    <button type="button" class="filter-btn" data-project-filter="systems">Systems &amp; APIs</button>
+                    <button type="button" class="filter-btn active" data-project-filter="all" aria-pressed="true">All projects <span class="preview-count" data-preview-count="all"></span></button>
+                    <button type="button" class="filter-btn" data-project-filter="web" aria-pressed="false">Web apps <span class="preview-count" data-preview-count="web"></span></button>
+                    <button type="button" class="filter-btn" data-project-filter="systems" aria-pressed="false">Systems &amp; APIs <span class="preview-count" data-preview-count="systems"></span></button>
                 </div>
                 <p class="project-hint"><i class="fas fa-hand-pointer"></i> Click a card or “Quick view” for details</p>
             </div>
@@ -238,6 +262,19 @@
             <div class="projects-footer">
                 <p>Explore more on <a href="https://github.com/Ashikur14r" target="_blank">GitHub <i class="fas fa-external-link-alt"></i></a></p>
             </div>
+
+            <details class="monitor-demo">
+                <summary>Explore Linux System Monitor output</summary>
+                <p>Choose a view to see an example of the information the monitor reports. These values are illustrative.</p>
+                <div class="monitor-options" role="group" aria-label="Example output view">
+                    <button type="button" data-monitor-view="cpu" aria-pressed="true">CPU &amp; memory</button>
+                    <button type="button" data-monitor-view="disk" aria-pressed="false">Disk &amp; uptime</button>
+                </div>
+                <pre id="monitor-output" aria-live="polite">SYSTEM SNAPSHOT
+CPU cores     4
+Load average  0.42, 0.38, 0.31
+Memory        3.1 GiB / 7.6 GiB</pre>
+            </details>
 
         </div>
     </section>
@@ -294,8 +331,9 @@
     </div>
 
     <script src="js/script.js?v=web-experience-1"></script>
-    <script src="js/interactive.js?v=review-fixes-1"></script>
+    <script src="js/interactive.js?v=review-fixes-2"></script>
     <script src="js/portfolio.js"></script>
+    <script src="js/site-enhancements.js?v=1"></script>
 
 </body>
 
