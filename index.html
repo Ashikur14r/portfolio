@@ -1,14 +1,34 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ashikur Rahman | DevOps &amp; Cloud Engineer</title>
-    
-    <link rel="stylesheet" href="css/style.css?v=skill-priority-order-20261216">
-    <link rel="stylesheet" href="css/portfolio.css?v=web-experience-1">
+    <meta name="description" content="Portfolio of Ashikur Rahman — CSE student in Dhaka, Bangladesh focused on DevOps, cloud engineering, Linux systems, Python simulation, and full-stack web apps.">
+    <meta property="og:title" content="Ashikur Rahman | DevOps &amp; Cloud Engineer">
+    <meta property="og:description" content="Explore GridForge, TrustChain, Night Watch, Linux System Monitor, Coaching OS, and CampusOS — plus Ashikur's DevOps and AWS learning roadmap.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ashikur14r.github.io/portfolio/">
+    <meta property="og:image" content="https://ashikur14r.github.io/portfolio/images/portfolio-preview.jpg">
+    <meta name="theme-color" content="#0969cf">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230969cf'/%3E%3Cstop offset='100%25' stop-color='%23078b9f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M20 42h25a9 9 0 0 0 1-17.9A12 12 0 0 0 23 21a10 10 0 0 0-3 21z' fill='%23ffffff'/%3E%3C/svg%3E">
+
+    <link rel="stylesheet" href="css/style.css?v=2027-revamp-1">
+    <link rel="stylesheet" href="css/portfolio.css?v=2027-revamp-1">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("ashikur-theme");
+                if (saved === "dark" || saved === "light") {
+                    document.documentElement.setAttribute("data-theme", saved);
+                } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+                    document.documentElement.setAttribute("data-theme", "dark");
+                }
+            } catch (e) {}
+        })();
+    </script>
 </head>
 
 <body>
@@ -18,59 +38,104 @@
     <header class="header">
         <div class="container">
             <div class="header-content">
-                <div class="logo">
-                    <i class="fas fa-cloud"></i> ASHIKUR
-                </div>
-                
-                <nav class="navbar">
-                    <a href="#home">Home</a>
+                <a href="#home" class="logo" aria-label="Ashikur Rahman home">
+                    <i class="fas fa-cloud" aria-hidden="true"></i> ASHIKUR
+                </a>
 
+                <nav class="navbar" id="primary-nav" aria-label="Primary navigation">
+                    <a href="#home">Home</a>
                     <a href="#about">About</a>
                     <a href="#skills">Skills</a>
                     <a href="#certifications">Certifications</a>
                     <a href="#projects">Projects</a>
                     <a href="#contact">Contact</a>
                 </nav>
+
+                <div class="header-actions">
+                    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" title="Toggle theme">
+                        <i class="fas fa-moon" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+                        <i class="fas fa-bars" aria-hidden="true"></i>
+                    </button>
+                </div>
             </div>
         </div>
     </header>
 
     <!-- ================= HERO SECTION ================= -->
     <section class="hero" id="home">
+        <canvas id="network-canvas" class="network-canvas" aria-hidden="true"></canvas>
+
         <div class="container hero-container">
             <div class="hero-wrapper">
-                
+
                 <!-- Left Content -->
                 <div class="hero-content">
+                    <div class="availability-badge">
+                        <span class="pulse-dot" aria-hidden="true"></span>
+                        <span>Open to DevOps, Cloud &amp; Web projects · Dhaka, BD</span>
+                    </div>
+
                     <p class="small-title">Hello, I'm</p>
-                    
+
                     <h1 class="hero-title">
                         Ashikur<br>
                         <span>Rahman</span>
                     </h1>
-                    
+
                     <div class="role-text">
+                        <span class="role-prompt" aria-hidden="true">$</span>
                         <p id="typing-text">Aspiring DevOps Engineer</p>
+                        <span class="typing-cursor" aria-hidden="true"></span>
                     </div>
-                    
+
                     <p class="hero-description">
-                        Aspiring DevOps and Cloud Engineer focused on automation and reliable systems.
-                        Strengthening my Linux and networking skills through hands-on projects.
+                        Aspiring DevOps and Cloud Engineer building reliable systems, automation tools,
+                        and data-backed software — from Linux monitoring scripts and Python simulators
+                        to full-stack web applications.
                     </p>
-                    
+
                     <div class="hero-buttons">
                         <a href="#projects" class="btn btn-primary">
-                            View My Projects
+                            <i class="fas fa-rocket" aria-hidden="true"></i> View My Projects
                         </a>
                         <a href="#contact" class="btn btn-secondary">
-                            Get In Touch
+                            <i class="fas fa-paper-plane" aria-hidden="true"></i> Get In Touch
                         </a>
-                    </div></div>
+                    </div>
+                </div>
 
                 <!-- Right Image -->
                 <div class="hero-image" id="hero-image-stage">
+                    <div class="portrait-orbits" aria-hidden="true">
+                        <svg viewBox="0 0 460 460" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle class="orbit-ring orbit-outer" cx="230" cy="230" r="206" stroke-dasharray="6 8" />
+                            <circle class="orbit-ring orbit-inner" cx="230" cy="230" r="168" />
+                            <g class="orbit-satellite">
+                                <circle cx="230" cy="24" r="6" />
+                            </g>
+                            <g class="orbit-satellite-alt">
+                                <circle cx="398" cy="230" r="4.5" />
+                            </g>
+                        </svg>
+                    </div>
+
                     <div class="image-container">
-                        <img src="images/ashikur.webp" alt="Ashikur Rahman">
+                        <img src="images/ashikur.webp" alt="Ashikur Rahman portrait">
+                    </div>
+
+                    <div class="float-chip chip-one" aria-hidden="true">
+                        <i class="fas fa-terminal"></i>
+                        <span>Linux &amp; Bash</span>
+                    </div>
+                    <div class="float-chip chip-two" aria-hidden="true">
+                        <i class="fas fa-cloud"></i>
+                        <span>AWS Cloud</span>
+                    </div>
+                    <div class="float-chip chip-three" aria-hidden="true">
+                        <i class="fab fa-python"></i>
+                        <span>Python &amp; APIs</span>
                     </div>
                 </div>
 
@@ -80,14 +145,35 @@
 
     <!-- ================= ABOUT SECTION ================= -->
     <section class="about editorial-about" id="about">
-        <div class="container about-layout">
-            <div class="about-heading">
-                <p class="preview-kicker">Profile</p>
-                <h2>About me</h2>
+        <div class="container">
+            <div class="about-layout">
+                <div class="about-heading">
+                    <p class="preview-kicker">Profile</p>
+                    <h2>About me</h2>
+                </div>
+                <div class="about-story">
+                    <p class="about-lead">I’m Ashikur Rahman, a Computer Science and Engineering student focused on DevOps, cloud engineering, and building reliable systems.</p>
+                    <p>I’ve built projects across systems simulation, backend APIs, and full-stack web apps — including <strong>GridForge</strong>, <strong>TrustChain</strong>, <strong>Night Watch</strong>, <strong>Coaching OS</strong>, <strong>CampusOS</strong>, and <strong>Linux System Monitor</strong>. Alongside React, Next.js, Python, and databases, I spend most of my time strengthening Linux, networking, and AWS fundamentals.</p>
+                </div>
             </div>
-            <div class="about-story">
-                <p class="about-lead">I’m Ashikur Rahman, a Computer Science and Engineering student interested in DevOps, cloud engineering and web development.</p>
-                <p>I’ve built web applications including CampusOS, TrustChain and Coaching OS, using AI tools to support development. I’ve worked with React, Next.js and databases while exploring deployment and system operations. My main focus is DevOps and cloud engineering, and I’m open to small web development projects.</p>
+
+            <div class="highlights-grid" aria-label="Portfolio highlights">
+                <div class="highlight-card">
+                    <span class="highlight-number" data-count-to="8" data-suffix="+">8+</span>
+                    <span class="highlight-label">Shipped projects</span>
+                </div>
+                <div class="highlight-card">
+                    <span class="highlight-number" data-count-to="3">3</span>
+                    <span class="highlight-label">Certifications completed</span>
+                </div>
+                <div class="highlight-card">
+                    <span class="highlight-number" data-count-to="2">2</span>
+                    <span class="highlight-label">Hackathon builds</span>
+                </div>
+                <div class="highlight-card">
+                    <span class="highlight-number highlight-text">AWS</span>
+                    <span class="highlight-label">Current cloud track</span>
+                </div>
             </div>
         </div>
     </section>
@@ -98,35 +184,36 @@
             <div class="skills-heading">
                 <p class="preview-kicker">Skills</p>
                 <h2>Tools and learning</h2>
-                <p>My core tools come first, followed by supporting skills and my learning plan.</p>
+                <p>Core systems and cloud tools come first, followed by web development, databases, and planned infrastructure skills.</p>
             </div>
             <div class="skill-list">
                 <div class="skill-row">
                     <div><h3>Systems &amp; automation</h3><p>Core tools</p></div>
-                    <div class="compact-tags"><span class="core">Linux</span><span class="core">Bash</span><span class="core">Python</span><span class="core">Git / GitHub</span></div>
+                    <div class="compact-tags"><span class="core">Linux</span><span class="core">Bash</span><span class="core">Python</span><span class="core">Git / GitHub</span><span>Docker (learning)</span></div>
                 </div>
                 <div class="skill-row">
                     <div><h3>Networking</h3><p>Hands-on labs</p></div>
                     <div class="compact-tags"><span>2-VM Lab</span><span>Static IPs</span><span>ping</span><span>traceroute</span><span>nslookup</span><span>tcpdump</span><span>UFW / iptables</span></div>
                 </div>
                 <div class="skill-row">
-                    <div><h3>Cloud</h3><p>Currently learning</p></div>
-                    <div class="compact-tags"><span class="core">AWS</span><span>VPC</span><span>EC2</span><span>RDS</span><span>Load Balancer</span></div>
+                    <div><h3>Cloud &amp; CI/CD</h3><p>Currently learning</p></div>
+                    <div class="compact-tags"><span class="core">AWS</span><span>VPC</span><span>EC2</span><span>RDS</span><span>Load Balancer</span><span>GitHub Actions</span></div>
                 </div>
                 <div class="skill-row">
-                    <div><h3>Web development</h3><p>Project experience</p></div>
-                    <div class="compact-tags"><span>React</span><span>Next.js</span><span>JavaScript / TypeScript</span><span>HTML5</span><span>CSS3</span><span>Bootstrap</span></div>
+                    <div><h3>Web &amp; APIs</h3><p>Project experience</p></div>
+                    <div class="compact-tags"><span>Next.js</span><span>React</span><span>TypeScript</span><span>FastAPI</span><span>Tailwind CSS</span><span>JavaScript</span><span>HTML5 / CSS3</span></div>
                 </div>
                 <div class="skill-row">
                     <div><h3>Databases &amp; ORMs</h3><p>Supporting skills</p></div>
-                    <div class="compact-tags"><span>MySQL</span><span>PostgreSQL</span><span>Supabase</span><span>Prisma</span><span>Drizzle</span></div>
+                    <div class="compact-tags"><span>PostgreSQL</span><span>MySQL</span><span>Supabase</span><span>Prisma</span><span>Drizzle</span><span>SQLite</span></div>
                 </div>
                 <div class="skill-row">
-                    <div><h3>Other languages &amp; tools</h3><p>Supporting skills</p></div>
-                    <div class="compact-tags"><span>PHP</span><span>Java</span><span>C/C++</span><span>VS Code</span><span>Apache</span></div>
+                    <div><h3>Simulation &amp; other tools</h3><p>Supporting skills</p></div>
+                    <div class="compact-tags"><span>Stochastic MPC</span><span>Data Evaluation</span><span>PHP</span><span>Java</span><span>C/C++</span><span>VS Code</span></div>
                 </div>
             </div>
-            <details class="learning-details cloud-learning" id="cloud-path">
+
+            <details class="learning-details cloud-learning" id="cloud-path" open>
                 <summary>Learning roadmap <span>Linux, networking and AWS</span></summary>
                 <div class="cloud-path-panel">
                     <div class="cloud-steps" role="group" aria-label="Cloud learning stages">
@@ -143,12 +230,34 @@
                     <div class="compact-tags"><span>Docker &amp; ECR</span><span>Terraform</span><span>Ansible</span><span>Nginx / systemd</span><span>GitHub Actions</span><span>Kubernetes</span><span>Helm</span><span>Prometheus &amp; Grafana</span><span>OpenTelemetry</span><span>SLIs / SLOs</span></div>
                 </div>
             </details>
+
+            <!-- Interactive Animated DevOps Terminal -->
+            <div class="terminal-card" id="devops-terminal">
+                <div class="terminal-header">
+                    <div class="terminal-dots" aria-hidden="true">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                    </div>
+                    <div class="terminal-title">ashikur@dhaka: ~ (interactive preview)</div>
+                    <div class="terminal-tabs" role="tablist" aria-label="Terminal demo scenarios">
+                        <button type="button" class="terminal-tab active" role="tab" aria-selected="true" data-terminal-tab="monitor">monitor.sh</button>
+                        <button type="button" class="terminal-tab" role="tab" aria-selected="false" data-terminal-tab="aws">aws-vpc</button>
+                        <button type="button" class="terminal-tab" role="tab" aria-selected="false" data-terminal-tab="gridforge">gridforge</button>
+                    </div>
+                </div>
+                <div class="terminal-body" role="tabpanel" aria-live="polite">
+                    <pre id="terminal-output" class="terminal-output"></pre>
+                </div>
+            </div>
         </div>
     </section>
+
     <!-- ================= CERTIFICATIONS SECTION ================= -->
     <section class="certifications" id="certifications">
         <div class="container">
-            <h2 class="section-title">Certifications & Training</h2>
+            <p class="preview-kicker">Credentials</p>
+            <h2 class="section-title">Certifications &amp; Training</h2>
 
             <div class="cert-grid">
                 <div class="cert-card">
@@ -168,7 +277,7 @@
 
                 <div class="cert-card">
                     <div class="cert-icon cert-bd">
-                        <i class="fas fa-globe"></i>
+                        <i class="fas fa-globe" aria-hidden="true"></i>
                     </div>
                     <h3>Web Design</h3>
                     <p class="cert-issuer">CERT - Government of Bangladesh</p>
@@ -182,7 +291,7 @@
 
                 <div class="cert-card">
                     <div class="cert-icon cisco">
-                        <i class="fas fa-network-wired"></i>
+                        <i class="fas fa-network-wired" aria-hidden="true"></i>
                     </div>
                     <h3>Cisco Packet Tracer</h3>
                     <p class="cert-issuer">Cisco Networking Academy</p>
@@ -195,17 +304,18 @@
                     </p>
                 </div>
             </div>
+
             <!-- Upcoming -->
             <div class="upcoming-section">
                 <h3>Upcoming Certifications</h3>
                 <div class="upcoming-list">
                     <div class="upcoming-item">
-                        <i class="fas fa-target"></i>
+                        <i class="fas fa-bullseye" aria-hidden="true"></i>
                         <span>AWS Certified Cloud Practitioner</span>
                         <span class="status planned">Planned</span>
                     </div>
                     <div class="upcoming-item">
-                        <i class="fas fa-target"></i>
+                        <i class="fas fa-bullseye" aria-hidden="true"></i>
                         <span>AWS Solutions Architect - Associate</span>
                         <span class="status planned">Planned</span>
                     </div>
@@ -217,26 +327,27 @@
     <!-- ================= PROJECTS SECTION ================= -->
     <section class="projects" id="projects">
         <div class="container">
+            <p class="preview-kicker">Work</p>
             <h2 class="section-title">Featured Projects</h2>
 
             <div class="project-toolbar">
                 <div class="filter-bar" role="group" aria-label="Filter projects">
-                    <button type="button" class="filter-btn active" data-project-filter="all">All projects</button>
-                    <button type="button" class="filter-btn" data-project-filter="web">Web apps</button>
-                    <button type="button" class="filter-btn" data-project-filter="systems">Systems &amp; APIs</button>
+                    <button type="button" class="filter-btn active" data-project-filter="all">All projects <span class="filter-count" data-count-for="all"></span></button>
+                    <button type="button" class="filter-btn" data-project-filter="web">Web apps <span class="filter-count" data-count-for="web"></span></button>
+                    <button type="button" class="filter-btn" data-project-filter="systems">Systems &amp; APIs <span class="filter-count" data-count-for="systems"></span></button>
                 </div>
-                <p class="project-hint"><i class="fas fa-hand-pointer"></i> Click a card or “Quick view” for details</p>
+                <p class="project-hint"><i class="fas fa-hand-pointer" aria-hidden="true"></i> Click a card or “Quick view” for details</p>
             </div>
-            
+
             <div id="projects-container" class="projects-grid">
                 <div class="loading-message">
-                    <i class="fas fa-spinner fa-spin"></i>
-                    <p>Loading projects from GitHub...</p>
+                    <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
+                    <p>Loading projects...</p>
                 </div>
             </div>
 
             <div class="projects-footer">
-                <p>Explore more on <a href="https://github.com/Ashikur14r" target="_blank">GitHub <i class="fas fa-external-link-alt"></i></a></p>
+                <p>Explore more on <a href="https://github.com/Ashikur14r" target="_blank" rel="noopener noreferrer">GitHub <i class="fas fa-external-link-alt" aria-hidden="true"></i></a></p>
             </div>
 
         </div>
@@ -248,16 +359,18 @@
             <div>
                 <p class="preview-kicker">Contact</p>
                 <h2>Get in touch</h2>
-                <p>Have a project or opportunity in mind? I’d be glad to hear from you.</p>
+                <p>Have a project, internship, or DevOps opportunity in mind? I’d be glad to hear from you.</p>
                 <a href="mailto:ashikur14r@gmail.com" class="btn btn-primary"><i class="fas fa-envelope" aria-hidden="true"></i> Send email</a>
             </div>
             <div class="contact-links">
                 <a href="mailto:ashikur14r@gmail.com"><span>Email</span><strong>ashikur14r@gmail.com</strong></a>
                 <a href="https://github.com/Ashikur14r" target="_blank" rel="noopener noreferrer"><span>GitHub</span><strong>github.com/Ashikur14r ↗</strong></a>
                 <a href="https://www.linkedin.com/in/ashikur14r/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><strong>linkedin.com/in/ashikur14r ↗</strong></a>
+                <a href="https://dev.to/ashikur14r" target="_blank" rel="noopener noreferrer"><span>DEV.to Blog</span><strong>dev.to/ashikur14r ↗</strong></a>
             </div>
         </div>
     </section>
+
     <!-- ================= FOOTER ================= -->
     <footer class="footer">
         <div class="container">
@@ -273,14 +386,14 @@
     </footer>
 
     <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
-        <i class="fas fa-arrow-up"></i>
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
     </button>
 
     <div class="project-modal" id="project-modal" hidden>
         <div class="project-modal-backdrop" data-close-modal></div>
         <div class="project-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
             <button class="modal-close" type="button" aria-label="Close project details" data-close-modal>
-                <i class="fas fa-times"></i>
+                <i class="fas fa-times" aria-hidden="true"></i>
             </button>
             <div class="modal-banner" id="modal-banner"></div>
             <div class="modal-body">
@@ -293,9 +406,9 @@
         </div>
     </div>
 
-    <script src="js/script.js?v=web-experience-1"></script>
-    <script src="js/interactive.js?v=review-fixes-1"></script>
-    <script src="js/portfolio.js"></script>
+    <script src="js/script.js?v=2027-revamp-1"></script>
+    <script src="js/interactive.js?v=2027-revamp-1"></script>
+    <script src="js/portfolio.js?v=2027-revamp-1"></script>
 
 </body>
 

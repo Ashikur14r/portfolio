@@ -1,17 +1,78 @@
 /* =========================================================
-   INTERACTIVE LAYER FOR EXISTING PORTFOLIO
-   - Hero network constellation canvas
+   INTERACTIVE & ANIMATION LAYER
+   - Theme toggle (light / dark) with localStorage persistence
+   - Responsive mobile navigation drawer
+   - Theme-aware Hero network constellation canvas + data packets
    - Portrait 3D tilt
    - Scroll progress, header state, scrollspy, back-to-top
-   - Staggered scroll reveals
-   - Interactive skill category highlighting
-   - Project filtering + accessible Quick View modal
+   - Fixed scroll reveals (matching current HTML selectors)
+   - Animated highlight counters
+   - Interactive animated DevOps terminal preview
+   - Project filtering with live count badges + Quick View modal
 ========================================================= */
 
 (function () {
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    /* ---------- 1. HERO NETWORK CANVAS ---------- */
+    function isDark() {
+        return document.documentElement.getAttribute("data-theme") === "dark";
+    }
+
+    /* ---------- 1. THEME TOGGLE ---------- */
+    (function initThemeToggle() {
+        const btn = document.getElementById("theme-toggle");
+        if (!btn) return;
+
+        function syncIcon() {
+            const dark = isDark();
+            btn.innerHTML = dark
+                ? '<i class="fas fa-sun" aria-hidden="true"></i>'
+                : '<i class="fas fa-moon" aria-hidden="true"></i>';
+            btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+            btn.title = dark ? "Switch to light mode" : "Switch to dark mode";
+        }
+
+        syncIcon();
+        btn.addEventListener("click", () => {
+            const next = isDark() ? "light" : "dark";
+            document.documentElement.setAttribute("data-theme", next);
+            try { localStorage.setItem("ashikur-theme", next); } catch (e) {}
+            syncIcon();
+            window.dispatchEvent(new CustomEvent("theme:changed", { detail: { theme: next } }));
+        });
+    })();
+
+    /* ---------- 2. MOBILE NAVIGATION DRAWER ---------- */
+    (function initMobileNav() {
+        const menuBtn = document.getElementById("mobile-menu-btn");
+        const nav = document.getElementById("primary-nav");
+        if (!menuBtn || !nav) return;
+
+        function setOpen(open) {
+            nav.classList.toggle("is-open", open);
+            menuBtn.setAttribute("aria-expanded", String(open));
+            menuBtn.innerHTML = open
+                ? '<i class="fas fa-times" aria-hidden="true"></i>'
+                : '<i class="fas fa-bars" aria-hidden="true"></i>';
+        }
+
+        menuBtn.addEventListener("click", () => {
+            setOpen(!nav.classList.contains("is-open"));
+        });
+
+        nav.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => setOpen(false));
+        });
+
+        document.addEventListener("keydown", e => {
+            if (e.key === "Escape" && nav.classList.contains("is-open")) {
+                setOpen(false);
+                menuBtn.focus();
+            }
+        });
+    })();
+
+    /* ---------- 3. HERO NETWORK CANVAS WITH DATA PACKETS ---------- */
     (function initNetworkCanvas() {
         const canvas = document.getElementById("network-canvas");
         const hero = document.querySelector(".hero");
@@ -21,9 +82,9 @@
         let width = 0;
         let height = 0;
         let nodes = [];
+        let packets = [];
         let pointer = null;
         let heroVisible = true;
-        let rafId = null;
 
         function resize() {
             const rect = hero.getBoundingClientRect();
@@ -34,19 +95,29 @@
             canvas.height = height * dpr;
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-            const count = Math.min(44, Math.max(20, Math.floor(width / 34)));
+            const count = Math.min(46, Math.max(18, Math.floor(width / 32)));
             nodes = Array.from({ length: count }, () => ({
                 x: Math.random() * width,
                 y: Math.random() * height,
-                vx: (Math.random() - 0.5) * 0.38,
-                vy: (Math.random() - 0.5) * 0.38,
-                r: 1.6 + Math.random() * 1.4
+                vx: (Math.random() - 0.5) * 0.42,
+                vy: (Math.random() - 0.5) * 0.42,
+                r: 1.5 + Math.random() * 1.5
             }));
+            packets = [];
             if (reduceMotion) draw(true);
+        }
+
+        function spawnPacket(a, b) {
+            if (packets.length >= 10 || Math.random() > 0.008) return;
+            packets.push({ a, b, t: 0, speed: 0.015 + Math.random() * 0.018 });
         }
 
         function draw(staticOnly) {
             ctx.clearRect(0, 0, width, height);
+            const dark = isDark();
+            const lineRgb = dark ? "56, 189, 248" : "9, 105, 207";
+            const accentRgb = dark ? "52, 211, 153" : "7, 139, 159";
+            const lineAlphaScale = dark ? 0.22 : 0.14;
 
             for (let i = 0; i < nodes.length; i++) {
                 const a = nodes[i];
@@ -61,24 +132,24 @@
 
                 for (let j = i + 1; j < nodes.length; j++) {
                     const b = nodes[j];
-                    const dx = a.x - b.x;
-                    const dy = a.y - b.y;
-                    const dist = Math.hypot(dx, dy);
-                    if (dist < 135) {
-                        ctx.strokeStyle = `rgba(0, 102, 204, ${(1 - dist / 135) * 0.14})`;
+                    const dist = Math.hypot(a.x - b.x, a.y - b.y);
+                    if (dist < 140) {
+                        ctx.strokeStyle = `rgba(${lineRgb}, ${(1 - dist / 140) * lineAlphaScale})`;
                         ctx.lineWidth = 1;
                         ctx.beginPath();
                         ctx.moveTo(a.x, a.y);
                         ctx.lineTo(b.x, b.y);
                         ctx.stroke();
+
+                        if (!staticOnly && dist > 60) spawnPacket(a, b);
                     }
                 }
 
                 if (pointer) {
                     const pd = Math.hypot(a.x - pointer.x, a.y - pointer.y);
-                    if (pd < 150) {
-                        ctx.strokeStyle = `rgba(5, 139, 159, ${(1 - pd / 150) * 0.34})`;
-                        ctx.lineWidth = 1;
+                    if (pd < 155) {
+                        ctx.strokeStyle = `rgba(${accentRgb}, ${(1 - pd / 155) * 0.42})`;
+                        ctx.lineWidth = 1.2;
                         ctx.beginPath();
                         ctx.moveTo(a.x, a.y);
                         ctx.lineTo(pointer.x, pointer.y);
@@ -86,18 +157,33 @@
                     }
                 }
 
-                ctx.fillStyle = pointer && Math.hypot(a.x - pointer.x, a.y - pointer.y) < 150
-                    ? "rgba(0, 102, 204, 0.65)"
-                    : "rgba(5, 139, 159, 0.35)";
+                const nearPointer = pointer && Math.hypot(a.x - pointer.x, a.y - pointer.y) < 155;
+                ctx.fillStyle = nearPointer
+                    ? `rgba(${lineRgb}, ${dark ? 0.9 : 0.72})`
+                    : `rgba(${accentRgb}, ${dark ? 0.55 : 0.38})`;
                 ctx.beginPath();
-                ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+                ctx.arc(a.x, a.y, nearPointer ? a.r + 0.9 : a.r, 0, Math.PI * 2);
                 ctx.fill();
+            }
+
+            if (!staticOnly) {
+                packets = packets.filter(p => {
+                    p.t += p.speed;
+                    if (p.t >= 1) return false;
+                    const x = p.a.x + (p.b.x - p.a.x) * p.t;
+                    const y = p.a.y + (p.b.y - p.a.y) * p.t;
+                    ctx.fillStyle = `rgba(${accentRgb}, ${Math.sin(p.t * Math.PI) * 0.9})`;
+                    ctx.beginPath();
+                    ctx.arc(x, y, 2.3, 0, Math.PI * 2);
+                    ctx.fill();
+                    return true;
+                });
             }
         }
 
         function tick() {
             if (heroVisible && !document.hidden) draw(false);
-            rafId = window.requestAnimationFrame(tick);
+            window.requestAnimationFrame(tick);
         }
 
         hero.addEventListener("pointermove", e => {
@@ -105,8 +191,9 @@
             pointer = { x: e.clientX - rect.left, y: e.clientY - rect.top };
         });
         hero.addEventListener("pointerleave", () => { pointer = null; });
-
         window.addEventListener("resize", resize, { passive: true });
+        window.addEventListener("theme:changed", () => { if (reduceMotion) draw(true); });
+
         if ("IntersectionObserver" in window) {
             new IntersectionObserver(entries => {
                 heroVisible = entries[0].isIntersecting;
@@ -115,10 +202,9 @@
 
         resize();
         if (!reduceMotion) tick();
-        else if (rafId) cancelAnimationFrame(rafId);
     })();
 
-    /* ---------- 2. PORTRAIT 3D TILT ---------- */
+    /* ---------- 4. PORTRAIT 3D TILT ---------- */
     (function initPortraitTilt() {
         const stage = document.getElementById("hero-image-stage");
         const card = stage && stage.querySelector(".image-container");
@@ -129,20 +215,18 @@
             const rect = card.getBoundingClientRect();
             const x = (e.clientX - rect.left) / rect.width - 0.5;
             const y = (e.clientY - rect.top) / rect.height - 0.5;
-            card.style.transition = "transform 0.15s ease-out";
+            card.style.transition = "transform 0.14s ease-out";
             card.style.transform = `perspective(900px) rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg) translateY(-4px)`;
         });
 
         stage.addEventListener("pointerleave", () => {
             card.style.transition = "transform 0.45s ease";
             card.style.transform = "";
-            window.setTimeout(() => {
-                card.style.transition = "";
-            }, 450);
+            window.setTimeout(() => { card.style.transition = ""; }, 450);
         });
     })();
 
-    /* ---------- 3. SCROLL PROGRESS, HEADER, BACK-TO-TOP, SCROLLSPY ---------- */
+    /* ---------- 5. SCROLL PROGRESS, HEADER, BACK-TO-TOP, SCROLLSPY ---------- */
     (function initScrollUI() {
         const progress = document.getElementById("scroll-progress");
         const header = document.querySelector(".header");
@@ -159,7 +243,7 @@
             if (header) header.classList.toggle("is-scrolled", scrollTop > 20);
             if (backBtn) backBtn.classList.toggle("visible", scrollTop > 520);
 
-            const marker = scrollTop + 150;
+            const marker = scrollTop + 160;
             let currentId = "home";
             sections.forEach(sec => {
                 if (sec.offsetTop <= marker) currentId = sec.id;
@@ -179,11 +263,21 @@
         }
     })();
 
-    /* ---------- 4. SCROLL REVEALS ---------- */
+    /* ---------- 6. SCROLL REVEALS (FIXED SELECTORS) ---------- */
     (function initReveals() {
-        const targets = document.querySelectorAll(
-            ".about-wrapper, .skill-card, .cert-card, .upcoming-section, .upcoming-project-card, .projects-footer, .contact-content"
-        );
+        const selectors = [
+            ".about-layout",
+            ".highlight-card",
+            ".skill-row",
+            ".learning-details",
+            ".terminal-card",
+            ".cert-card",
+            ".upcoming-item",
+            ".projects-footer",
+            ".contact-layout"
+        ].join(", ");
+
+        const targets = document.querySelectorAll(selectors);
         if (reduceMotion || !("IntersectionObserver" in window)) return;
 
         const observer = new IntersectionObserver(entries => {
@@ -193,53 +287,179 @@
                     observer.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.1 });
+        }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
 
         targets.forEach((el, i) => {
             el.classList.add("reveal-item");
-            el.style.transitionDelay = `${(i % 3) * 80}ms`;
+            el.style.transitionDelay = `${(i % 4) * 65}ms`;
             observer.observe(el);
         });
     })();
 
-    /* ---------- 5. SKILL HIGHLIGHT FILTERS ---------- */
-    (function initSkillFilters() {
-        const buttons = document.querySelectorAll("[data-skill-filter]");
-        const grid = document.querySelector(".skills-grid");
-        const status = document.getElementById("skill-filter-status");
-        if (!buttons.length || !grid) return;
+    /* ---------- 7. ANIMATED HIGHLIGHT COUNTERS ---------- */
+    (function initCounters() {
+        const counters = document.querySelectorAll(".highlight-number[data-count-to]");
+        if (!counters.length || reduceMotion || !("IntersectionObserver" in window)) return;
 
-        buttons.forEach(btn => {
-            btn.addEventListener("click", () => {
-                buttons.forEach(b => b.classList.remove("active"));
-                btn.classList.add("active");
+        function animate(el) {
+            const target = Number(el.dataset.countTo || 0);
+            const suffix = el.dataset.suffix || "";
+            const duration = 900;
+            const start = performance.now();
 
-                const filter = btn.dataset.skillFilter;
-                const allTags = grid.querySelectorAll(".tag");
-                allTags.forEach(tag => tag.classList.remove("tag-match"));
+            function step(now) {
+                const progress = Math.min(1, (now - start) / duration);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                el.textContent = `${Math.round(target * eased)}${suffix}`;
+                if (progress < 1) requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+        }
 
-                if (filter === "all") {
-                    grid.classList.remove("has-filter");
-                    if (status) status.textContent = "";
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animate(entry.target);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.4 });
+
+        counters.forEach(el => observer.observe(el));
+    })();
+
+    /* ---------- 8. INTERACTIVE ANIMATED DEVOPS TERMINAL ---------- */
+    (function initDevOpsTerminal() {
+        const terminal = document.getElementById("devops-terminal");
+        const output = document.getElementById("terminal-output");
+        const tabs = Array.from(document.querySelectorAll("[data-terminal-tab]"));
+        if (!terminal || !output || !tabs.length) return;
+
+        const SCENARIOS = {
+            monitor: [
+                { type: "cmd", text: "$ ./monitor.sh --summary" },
+                { type: "ok",  text: "HOST    : ubuntu-lab-01 (x86_64)  •  Kernel 6.8.0" },
+                { type: "out", text: "UPTIME  : 14d 06h 22m   •  LOAD AVG: 0.18, 0.21, 0.19" },
+                { type: "out", text: "CPU     : 4 cores       •  USAGE   : 12.4% [███░░░░░░░]" },
+                { type: "out", text: "MEMORY  : 1.9G / 8.0G   •  SWAP    : 0B / 2.0G" },
+                { type: "out", text: "DISK /  : 18G / 60G (30%) — healthy" },
+                { type: "ok",  text: "✓ Snapshot collected cleanly in 0.14s" }
+            ],
+            aws: [
+                { type: "cmd", text: "$ aws-lab status --region ap-southeast-1" },
+                { type: "out", text: "VPC     : 10.0.0.0/16   (public + private subnets)" },
+                { type: "out", text: "EC2     : web-tier (t3.micro)     • SG: 80, 443, 22" },
+                { type: "out", text: "RDS     : postgres-db (private)   • SG: 5432 <- web" },
+                { type: "out", text: "ALB     : health check /health    • 2/2 targets OK" },
+                { type: "ok",  text: "✓ Networking labs complete • AWS track in progress" }
+            ],
+            gridforge: [
+                { type: "cmd", text: "$ pytest tests/ -q && gridforge eval --run run_b160db1a" },
+                { type: "ok",  text: "PASSED  : unit, invariant, leakage & integrity tests" },
+                { type: "out", text: "SCENARIO: 135 unseen held-out PGCB 24h blocks" },
+                { type: "out", text: "P3 vs P2: -189.21 BDT  (95% CI [-237.15, -130.96])" },
+                { type: "out", text: "P3 vs P1b: +32.74 BDT  (honest null on mean)" },
+                { type: "ok",  text: "✓ 0 solver failures • live at gridforge-flax.vercel.app" }
+            ]
+        };
+
+        let timerId = null;
+        let currentTab = "monitor";
+        let started = false;
+
+        function clearTimer() {
+            if (timerId) {
+                window.clearTimeout(timerId);
+                timerId = null;
+            }
+        }
+
+        function escapeHtml(str) {
+            return str
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;");
+        }
+
+        function renderLine(line, text) {
+            const cls = line.type === "cmd" ? "t-cmd" : (line.type === "ok" ? "t-ok" : "t-out");
+            return `<span class="${cls}">${escapeHtml(text)}</span>`;
+        }
+
+        function renderStatic(key) {
+            const lines = SCENARIOS[key] || SCENARIOS.monitor;
+            output.innerHTML = lines.map(l => renderLine(l, l.text)).join("\n") + '\n<span class="t-cmd">$ <span class="t-cursor"></span></span>';
+        }
+
+        function play(key) {
+            clearTimer();
+            currentTab = key;
+            if (reduceMotion) {
+                renderStatic(key);
+                return;
+            }
+
+            const lines = SCENARIOS[key] || SCENARIOS.monitor;
+            let lineIdx = 0;
+            let charIdx = 0;
+            let completed = [];
+
+            function step() {
+                if (lineIdx >= lines.length) {
+                    output.innerHTML = completed.join("\n") + '\n<span class="t-cmd">$ <span class="t-cursor"></span></span>';
                     return;
                 }
 
-                let count = 0;
-                allTags.forEach(tag => {
-                    if (tag.classList.contains(filter)) {
-                        tag.classList.add("tag-match");
-                        count++;
+                const line = lines[lineIdx];
+                if (line.type === "cmd") {
+                    charIdx++;
+                    const slice = line.text.slice(0, charIdx);
+                    output.innerHTML = [...completed, renderLine(line, slice) + '<span class="t-cursor"></span>'].join("\n");
+                    if (charIdx < line.text.length) {
+                        timerId = window.setTimeout(step, 26);
+                    } else {
+                        completed.push(renderLine(line, line.text));
+                        lineIdx++;
+                        charIdx = 0;
+                        timerId = window.setTimeout(step, 220);
                     }
-                });
-                grid.classList.add("has-filter");
-                if (status) {
-                    status.textContent = `Highlighting ${count} ${btn.textContent.trim()} tags across your roadmap. Click “All skills” to reset.`;
+                } else {
+                    completed.push(renderLine(line, line.text));
+                    output.innerHTML = completed.join("\n") + '\n<span class="t-cursor"></span>';
+                    lineIdx++;
+                    timerId = window.setTimeout(step, 170);
                 }
+            }
+
+            step();
+        }
+
+        tabs.forEach(tab => {
+            tab.addEventListener("click", () => {
+                tabs.forEach(t => {
+                    const active = t === tab;
+                    t.classList.toggle("active", active);
+                    t.setAttribute("aria-selected", String(active));
+                });
+                play(tab.dataset.terminalTab);
             });
         });
+
+        if ("IntersectionObserver" in window && !reduceMotion) {
+            const obs = new IntersectionObserver(entries => {
+                if (entries[0].isIntersecting && !started) {
+                    started = true;
+                    play(currentTab);
+                    obs.disconnect();
+                }
+            }, { threshold: 0.25 });
+            obs.observe(terminal);
+        } else {
+            renderStatic(currentTab);
+        }
     })();
 
-    /* ---------- 6. PROJECT FILTERS + QUICK VIEW MODAL ---------- */
+    /* ---------- 9. PROJECT FILTERS + COUNTS + QUICK VIEW MODAL ---------- */
     (function initProjectsInteractive() {
         const container = document.getElementById("projects-container");
         const modal = document.getElementById("project-modal");
@@ -249,19 +469,43 @@
         let lastFocused = null;
 
         function classify(project) {
-            const tech = ((project.technologies || []).join(" ") + " " + (project.language || "") + " " + (project.name || "")).toLowerCase();
-            const systemTerms = ["linux", "bash", "shell", "fastapi", "docker", "uvicorn", "asyncio", "monitoring"];
-            const webTerms = ["next.js", "react", "javascript", "html", "typescript"];
+            const tech = (
+                (project.technologies || []).join(" ") + " " +
+                (project.language || "") + " " +
+                (project.name || "")
+            ).toLowerCase();
+
+            const systemTerms = [
+                "linux", "bash", "shell", "python", "fastapi", "docker",
+                "uvicorn", "asyncio", "monitoring", "simulation", "mpc", "ci/cd"
+            ];
+            const webTerms = ["next.js", "react", "javascript", "html", "typescript", "dashboard"];
+
             const categories = [];
             if (systemTerms.some(term => tech.includes(term))) categories.push("systems");
             if (webTerms.some(term => tech.includes(term))) categories.push("web");
             return categories.length ? categories : ["web"];
         }
 
+        function updateFilterCounts() {
+            const cards = Array.from(container.querySelectorAll(".project-card"));
+            const counts = { all: cards.length, web: 0, systems: 0 };
+            cards.forEach(card => {
+                const cats = (card.dataset.category || "").split(" ");
+                if (cats.includes("web")) counts.web++;
+                if (cats.includes("systems")) counts.systems++;
+            });
+
+            Object.keys(counts).forEach(key => {
+                const badge = document.querySelector(`[data-count-for="${key}"]`);
+                if (badge) badge.textContent = String(counts[key]);
+            });
+        }
+
         function applyProjectFilter(filter) {
             activeFilter = filter;
             container.querySelectorAll(".project-card").forEach(card => {
-                const show = filter === "all" || card.dataset.category.split(" ").includes(filter);
+                const show = filter === "all" || (card.dataset.category || "").split(" ").includes(filter);
                 card.style.display = show ? "" : "none";
             });
         }
@@ -304,13 +548,14 @@
                 img.src = cardImg.getAttribute("src") || cardImg.src;
                 img.alt = `${cardTitle} preview`;
                 img.addEventListener("error", () => {
-                    bannerBox.innerHTML = '<i class="fas fa-code-branch placeholder-icon"></i>';
+                    bannerBox.innerHTML = '<i class="fas fa-code-branch placeholder-icon" aria-hidden="true"></i>';
                 }, { once: true });
                 bannerBox.appendChild(img);
             } else {
                 if (cardBanner?.style.background) bannerBox.style.background = cardBanner.style.background;
                 const icon = document.createElement("i");
                 icon.className = "fas fa-code-branch placeholder-icon";
+                icon.setAttribute("aria-hidden", "true");
                 bannerBox.appendChild(icon);
             }
 
@@ -332,7 +577,7 @@
                 a.rel = "noopener noreferrer";
                 const isDemo = icon.includes("fa-external-link-alt");
                 if (!isDemo) a.className = "secondary";
-                a.innerHTML = `${linkLabel(icon)} <i class="fas fa-arrow-up-right-from-square" style="font-size:11px"></i>`;
+                a.innerHTML = `${linkLabel(icon)} <i class="fas fa-arrow-up-right-from-square" style="font-size:11px" aria-hidden="true"></i>`;
                 actionsBox.appendChild(a);
             });
 
@@ -386,7 +631,7 @@
                     const btn = document.createElement("button");
                     btn.type = "button";
                     btn.className = "project-quick-btn";
-                    btn.innerHTML = '<i class="fas fa-expand"></i> Quick view';
+                    btn.innerHTML = '<i class="fas fa-expand" aria-hidden="true"></i> Quick view';
                     btn.addEventListener("click", e => {
                         e.stopPropagation();
                         openModal(index, btn);
@@ -402,6 +647,8 @@
                     });
                 }
             });
+
+            updateFilterCounts();
             applyProjectFilter(activeFilter);
         }
 
