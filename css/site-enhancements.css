@@ -33,7 +33,75 @@
     background: #15966b;
     box-shadow: 0 0 0 3px #15966b20;
 }
+.hero-image { overflow: visible; }
 .hero-image::before { display: none; }
+.avatar-orbit-wide {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(106%, 510px);
+    height: auto;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 1;
+    overflow: visible;
+}
+.orbit-wide-track {
+    transform-origin: 260px 260px;
+    animation: frameSpin 32s linear infinite;
+}
+.orbit-wide-ring {
+    stroke: #0969cf;
+    stroke-width: 1.25;
+    opacity: 0.22;
+}
+[data-theme="dark"] .orbit-wide-ring {
+    stroke: #5bc5ff;
+    opacity: 0.26;
+}
+.avatar-orbit-nodes {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(106%, 510px);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 3;
+}
+.orbit-nodes-rotor {
+    position: absolute;
+    inset: 0;
+    animation: frameSpin 32s linear infinite;
+}
+.orbit-node {
+    position: absolute;
+    transform: translate(-50%, -50%);
+}
+.orbit-node-1 { left: 50%; top: 3.08%; }
+.orbit-node-2 { left: 90.63%; top: 73.46%; }
+.orbit-node-3 { left: 9.37%; top: 73.46%; }
+.orbit-node-inner {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    color: #0969cf;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(155, 199, 232, 0.8);
+    box-shadow: 0 6px 16px rgba(20, 62, 106, 0.14);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    animation: frameSpin 32s linear infinite reverse;
+}
+[data-theme="dark"] .orbit-node-inner {
+    color: #7dd3fc;
+    background: rgba(18, 32, 50, 0.9);
+    border-color: rgba(91, 197, 255, 0.34);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42);
+}
 .avatar-aura {
     position: absolute;
     width: min(92%, 410px);
@@ -237,8 +305,16 @@
 }
 @media (prefers-reduced-motion: reduce) {
     .avatar-frame::before { animation: frameSpin 12s linear infinite; }
+    .orbit-wide-track,
+    .orbit-nodes-rotor { animation: frameSpin 52s linear infinite; }
+    .orbit-node-inner { animation: frameSpin 52s linear infinite reverse; }
     .avatar-aura { animation: auraDrift 16s ease-in-out infinite alternate; }
     .avatar-frame { animation: portraitFloatReduced 5s ease-in-out infinite; }
+}
+@media (max-width: 480px) {
+    .avatar-orbit-wide,
+    .avatar-orbit-nodes { width: 96%; }
+    .orbit-node-inner { width: 26px; height: 26px; font-size: 11px; }
 }
 @media (max-width: 420px) {
     .avatar-frame { width: 78%; }
